@@ -1,0 +1,20 @@
+{
+ "source": "Google Maps, zoom 20 at scale 2, fetched 2026-11-26 (Imagery \u00a9 Google)",
+ "area_x_z": [
+  [
+   -100,
+   200
+  ],
+  [
+   -40,
+   125
+  ]
+ ],
+ "metres_a_pixel": 0.1,
+ "size": [
+  3000,
+  1650
+ ],
+ "pixel": "column = (x_max - x) / metres_a_pixel, row = (z_max - z) / metres_a_pixel",
+ "about": "the kart track sharper than picture.jpg, for measuring its widths and kerbs"
+}

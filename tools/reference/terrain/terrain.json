@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "place": {
+  "location": "tools/reference/elevation/location.json"
+ },
+ "image": {
+  "file": "tools/reference/surroundings/picture.jpg",
+  "area_x_z": [
+   [
+    -1000.0,
+    1000.0
+   ],
+   [
+    -1000.0,
+    1000.0
+   ]
+  ],
+  "metres_a_pixel": 0.25,
+  "source": "Google Maps, zoom 20, fetched 2026-11-26 (Imagery \u00a9 Google)"
+ },
+ "photo": null,
+ "heights": {
+  "files": [
+   "tools/reference/elevation/heights_google-elevation_2026-11-26.json"
+  ],
+  "offset_m": 69.287
+ },
+ "buildings": {
+  "files": [],
+  "buffer_m": 10.0
+ },
+ "grid": {
+  "area_x_z": [
+   [
+    -1100.0,
+    1100.0
+   ],
+   [
+    -1100.0,
+    1100.0
+   ]
+  ],
+  "cell_m": 10.0
+ },
+ "filters": {
+  "picture_trees": {
+   "lum": 75.0,
+   "sd": 12.0
+  },
+  "photo_trees": {
+   "lum": 84.0,
+   "sd": 13.0
+  },
+  "tree_near_m": 7.0,
+  "tree_share": 0.3,
+  "over_m": 1.5,
+  "opening_m": 55.0,
+  "wide_over_m": 4.0,
+  "wide_opening_m": 250.0,
+  "fills_m": [
+   20.0,
+   40.0,
+   80.0,
+   160.0,
+   320.0
+  ],
+  "enough_a_cell": 0.16,
+  "areas": []
+ },
+ "edits": []
+}

@@ -1,0 +1,17 @@
+{
+ "about": "AC's (x, z) to the Earth: east, north = R(theta) (-x, z) + (east, north), in metres from geotag; lat, lon from them on a sphere of radius 6378137 m",
+ "made": "2026-11-26",
+ "source": "the editor's new-track wizard",
+ "geotag": [
+  -30.050694,
+  -51.0205
+ ],
+ "theta": 0.0,
+ "theta_degrees": 0.0,
+ "east": 0.0,
+ "north": 0.0,
+ "origin_latlon": [
+  -30.050694,
+  -51.0205
+ ]
+}

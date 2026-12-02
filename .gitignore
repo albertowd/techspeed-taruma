@@ -1,0 +1,11 @@
+# build output: built tracks, logs, release archives
+build/
+*.7z
+*.zip
+
+# the track's models as the editor's build makes them from source/ on every build
+track/models/
+
+# the onboard video and the stills cut from it: someone else's footage, kept locally for reference only
+tools/reference/video/*
+!tools/reference/video/README.md

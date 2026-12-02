@@ -1,0 +1,22 @@
+{
+	"author": "Alberto Wollmann Dietrich",
+	"city": "Viamão",
+	"country": "Brazil",
+	"description": "The rental circuit with the north S. The kart track at the Autódromo Internacional de Tarumã.",
+	"geotags": [
+		"-30.050694",
+		"-51.020500"
+	],
+	"length": "937",
+	"name": "Techspeed Tarumã Rental with S",
+	"pitboxes": "16",
+	"run": "counter-clockwise",
+	"tags": [
+		"Brazil",
+		"circuit",
+		"gokart"
+	],
+	"year": "2026",
+	"width": "8",
+	"version": "0.1.0"
+}

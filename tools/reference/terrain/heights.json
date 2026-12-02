@@ -1,0 +1,54 @@
+{
+ "about": "16 bit heightmaps, north up and west on the left (a pixel's x falls left to right, its z top to bottom): a pixel's value v is the track's y lo + v * (hi - lo) / 65535 metres; the first pixel (top left) at x_max, z_max",
+ "fingerprint": "c2b5a98cf8a567a7",
+ "layers": {
+  "original": {
+   "file": "original.png",
+   "x_max": 1100.0,
+   "z_max": 1100.0,
+   "cell_m": 10.0,
+   "size": [
+    221,
+    221
+   ],
+   "lo": -43.75154642443682,
+   "hi": 23.025871136543405
+  },
+  "filtered": {
+   "file": "filtered.png",
+   "x_max": 1100.0,
+   "z_max": 1100.0,
+   "cell_m": 10.0,
+   "size": [
+    221,
+    221
+   ],
+   "lo": -42.44203477861772,
+   "hi": 19.945363819219544
+  },
+  "ground": {
+   "file": "ground.png",
+   "x_max": 1100.0,
+   "z_max": 1100.0,
+   "cell_m": 2.0,
+   "size": [
+    1101,
+    1101
+   ],
+   "lo": -42.44445854808888,
+   "hi": 19.957197471744127
+  }
+ },
+ "heights": {
+  "count": 49729,
+  "why": {
+   "ground": 19108,
+   "trees in the picture": 30176,
+   "trees in the photo": 0,
+   "a building": 259,
+   "over the ground round it": 186,
+   "over the wide ground round it": 0,
+   "an area drawn as not ground": 0
+  }
+ }
+}

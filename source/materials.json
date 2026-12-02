@@ -1,0 +1,1651 @@
+{
+ "version": 1,
+ "materials": {
+  "Tarmac Dark": {
+   "colour": "scan_tarmac_dark.png",
+   "normal": "scan_tarmac_dark_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.4
+      ],
+      [
+       "ksSpecularEXP",
+       25.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.08
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "scan_tarmac_dark.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "scan_tarmac_dark_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "scan_tarmac_dark_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "scan_tarmac_dark.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "metres": 30.0,
+   "surface": "asphalt",
+   "roughness": "scan_tarmac_dark_rough.png",
+   "covers_grass": true
+  },
+  "Tarmac Light": {
+   "colour": "scan_tarmac_light.png",
+   "normal": "scan_tarmac_light_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.4
+      ],
+      [
+       "ksSpecularEXP",
+       25.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.08
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "scan_tarmac_light.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "scan_tarmac_light_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "scan_tarmac_light_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "scan_tarmac_light.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "metres": 30.0,
+   "surface": "asphalt",
+   "roughness": "scan_tarmac_light_rough.png",
+   "covers_grass": true
+  },
+  "Pavers": {
+   "colour": "scan_pavers.png",
+   "normal": "scan_pavers_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.3
+      ],
+      [
+       "ksSpecularEXP",
+       20.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.06
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "scan_pavers.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "scan_pavers_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "scan_pavers_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "scan_pavers.dds"
+      ]
+     ]
+    }
+   },
+   "metres": 2.5,
+   "surface": "kerb",
+   "roughness": "scan_pavers_rough.png",
+   "covers_grass": true
+  },
+  "KerbRamp": {
+   "colour": "kerb_ramp.png",
+   "normal": "kerb_ramp_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT_NM",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "kerb_ramp.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "kerb_ramp_nm.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "surface": "rumble",
+   "covers_grass": true
+  },
+  "KerbConcrete": {
+   "colour": "kerb_concrete.png",
+   "normal": "kerb_concrete_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT_NM",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "kerb_concrete.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "kerb_concrete_nm.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "surface": "rumble",
+   "covers_grass": true
+  },
+  "KerbFloor": {
+   "colour": "kerb_floor.png",
+   "normal": "kerb_floor_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT_NM",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "kerb_floor.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "kerb_floor_nm.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "surface": "rumble",
+   "covers_grass": true
+  },
+  "KerbRound": {
+   "colour": "kerb_round.png",
+   "normal": "kerb_ramp_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT_NM",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "kerb_round.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "kerb_ramp_nm.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.45,
+       0.2
+      ],
+      "ksAmbient": [
+       0.3,
+       0.2
+      ]
+     }
+    }
+   },
+   "surface": "rumble",
+   "covers_grass": true
+  },
+  "LinePaint": {
+   "colour": "LinePaint.png",
+   "alpha": "blend",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 1,
+     "alpha_tested": 0,
+     "depth_mode": 1,
+     "props": [
+      [
+       "ksAmbient",
+       0.30000001192092896
+      ],
+      [
+       "ksDiffuse",
+       0.550000011920929
+      ],
+      [
+       "ksSpecular",
+       0.05000000074505806
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "LinePaint.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "PitLinePaint": {
+   "colour": "PitLinePaint.png",
+   "alpha": "blend",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 1,
+     "alpha_tested": 0,
+     "depth_mode": 1,
+     "props": [
+      [
+       "ksAmbient",
+       0.30000001192092896
+      ],
+      [
+       "ksDiffuse",
+       0.550000011920929
+      ],
+      [
+       "ksSpecular",
+       0.05000000074505806
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "PitLinePaint.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "TyreBarrier": {
+   "colour": "TyreBarrier.png",
+   "normal": "TyreBarrier_norm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelNM",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.44999998807907104
+      ],
+      [
+       "ksDiffuse",
+       0.699999988079071
+      ],
+      [
+       "ksSpecular",
+       0.05999999865889549
+      ],
+      [
+       "ksSpecularEXP",
+       14.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "TyreBarrier.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "TyreBarrier_norm.dds"
+      ]
+     ]
+    }
+   },
+   "surface": "wall",
+   "covers_grass": true
+  },
+  "PoleFrame": {
+   "colour": "scan_poleframe.png",
+   "normal": "scan_poleframe_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.35
+      ],
+      [
+       "ksSpecularEXP",
+       25.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.12
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "scan_poleframe.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "scan_poleframe_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "scan_poleframe_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "scan_poleframe.dds"
+      ]
+     ]
+    }
+   },
+   "metres": 1.0,
+   "roughness": "scan_poleframe_rough.png"
+  },
+  "PoleLens": {
+   "colour": "pole_lens.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.6000000238418579
+      ],
+      [
+       "ksSpecularEXP",
+       60.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "pole_lens.dds"
+      ]
+     ]
+    }
+   },
+   "glow": [
+    1,
+    0.933,
+    0.824
+   ],
+   "glow_strength": 0.12,
+   "night_only": true
+  },
+  "PoleMast": {
+   "colour": "scan_polemast.png",
+   "normal": "scan_polemast_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.2
+      ],
+      [
+       "ksSpecularEXP",
+       12.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.04
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "scan_polemast.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "scan_polemast_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "scan_polemast_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "scan_polemast.dds"
+      ]
+     ]
+    }
+   },
+   "metres": 2.0,
+   "roughness": "scan_polemast_rough.png"
+  },
+  "ConeOrange": {
+   "colour": "ConeOrange.png",
+   "normal": "Cone_norm.png",
+   "alpha": "mask",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT_NM",
+     "blend": 0,
+     "alpha_tested": 1,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "ConeOrange.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "Cone_norm.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "EucaBark": {
+   "colour": "euca_bark.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.0010000000474974513
+      ],
+      [
+       "ksSpecularEXP",
+       0.0010000000474974513
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "euca_bark.dds"
+      ]
+     ]
+    }
+   },
+   "surface": "wall"
+  },
+  "EucaLeaves": {
+   "colour": "euca_leaves.png",
+   "alpha": "mask",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT",
+     "blend": 0,
+     "alpha_tested": 1,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.0010000000474974513
+      ],
+      [
+       "ksSpecularEXP",
+       0.0010000000474974513
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "euca_leaves.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "EucaBroad": {
+   "colour": "broad_leaves.png",
+   "alpha": "mask",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT",
+     "blend": 0,
+     "alpha_tested": 1,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.0010000000474974513
+      ],
+      [
+       "ksSpecularEXP",
+       0.0010000000474974513
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "broad_leaves.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "EucaPalm": {
+   "colour": "palm_fronds.png",
+   "alpha": "mask",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT",
+     "blend": 0,
+     "alpha_tested": 1,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.0010000000474974513
+      ],
+      [
+       "ksSpecularEXP",
+       0.0010000000474974513
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "palm_fronds.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "EucaShrub": {
+   "colour": "euca_shrub.png",
+   "alpha": "mask",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelAT",
+     "blend": 0,
+     "alpha_tested": 1,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.0010000000474974513
+      ],
+      [
+       "ksSpecularEXP",
+       0.0010000000474974513
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       0.5
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "euca_shrub.dds"
+      ]
+     ]
+    }
+   }
+  },
+  "MarkerBoards": {
+   "colour": "MarkerBoards.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "MarkerBoards.dds"
+      ]
+     ]
+    }
+   },
+   "covers_grass": true
+  },
+  "Background": {
+   "colour": "satellite.jpg",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "satellite.jpg"
+      ]
+     ]
+    }
+   },
+   "surface": "grass"
+  },
+  "Concrete": {
+   "colour": "concrete_old.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixel",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.2
+      ],
+      [
+       "ksDiffuse",
+       0.2
+      ],
+      [
+       "ksSpecular",
+       0.05
+      ],
+      [
+       "ksSpecularEXP",
+       10.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "concrete_old.dds"
+      ]
+     ]
+    }
+   },
+   "metres": 4.0,
+   "surface": "asphalt",
+   "covers_grass": true
+  },
+  "BackgroundGenerated": {
+   "colour": "GroundGenerated.jpg",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksMultilayer",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.10000000149011612
+      ],
+      [
+       "ksSpecularEXP",
+       6.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "multR",
+       666.6666666666666
+      ],
+      [
+       "multG",
+       500
+      ],
+      [
+       "multB",
+       500
+      ],
+      [
+       "multA",
+       500
+      ],
+      [
+       "magicMult",
+       2
+      ],
+      [
+       "boh",
+       0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "GroundGenerated.jpg"
+      ],
+      [
+       "txMask",
+       1,
+       "GroundGeneratedMask.png"
+      ],
+      [
+       "txDetailR",
+       2,
+       "GroundDetailGrass.png"
+      ],
+      [
+       "txDetailG",
+       3,
+       "GroundDetailSand.png"
+      ],
+      [
+       "txDetailB",
+       4,
+       "GroundDetailGravel.png"
+      ],
+      [
+       "txDetailA",
+       5,
+       "GroundDetailGravel.png"
+      ]
+     ]
+    }
+   },
+   "surface": "grass"
+  }
+ },
+ "textures": {
+  "ConeOrange.png": {
+   "ac": "RGBA",
+   "normal": false
+  },
+  "Cone_norm.png": {
+   "ac": "RGBA",
+   "normal": true
+  },
+  "LinePaint.png": {
+   "ac": "RGBA",
+   "normal": false
+  },
+  "MarkerBoards.png": {
+   "ac": "DXT3",
+   "normal": false
+  },
+  "PitLinePaint.png": {
+   "ac": "DXT5",
+   "normal": false
+  },
+  "TyreBarrier.png": {
+   "ac": "RGBA",
+   "normal": false
+  },
+  "TyreBarrier_norm.png": {
+   "ac": "RGBA",
+   "normal": true
+  },
+  "broad_leaves.png": {
+   "ac": "DXT5",
+   "normal": false
+  },
+  "euca_bark.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "euca_leaves.png": {
+   "ac": "DXT5",
+   "normal": false
+  },
+  "euca_shrub.png": {
+   "ac": "DXT5",
+   "normal": false
+  },
+  "kerb_concrete.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "kerb_concrete_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "kerb_floor.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "kerb_floor_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "kerb_ramp.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "kerb_ramp_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "kerb_round.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "palm_fronds.png": {
+   "ac": "DXT5",
+   "normal": false
+  },
+  "pole_lens.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_pavers.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_pavers_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_pavers_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "scan_pavers_rough.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_poleframe.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_poleframe_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_poleframe_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "scan_poleframe_rough.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_polemast.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_polemast_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_polemast_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "scan_polemast_rough.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_dark.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_dark_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_dark_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "scan_tarmac_dark_rough.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_light.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_light_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "scan_tarmac_light_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "scan_tarmac_light_rough.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "concrete_old.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "GroundGenerated.jpg": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "GroundGeneratedMask.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "GroundDetailGrass.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "GroundDetailSand.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "GroundDetailGravel.png": {
+   "ac": "DXT1",
+   "normal": false
+  }
+ }
+}
