@@ -1,11 +1,24 @@
 # Techspeed Tarumã
 
 The kart track at the Autódromo Internacional de Tarumã, in Viamão, Brazil, made with the Top Race Editor for Assetto
-Corsa, BeamNG.drive and rFactor 2. Work in progress: the ground, the roads, the rumbles and what stands round the track are
-made, and six layouts: `rental` (933 m), `rental_s` (937), `short` (755), `short_final_s` (751), `rental_final_s` (930)
-and `rental_2s` (933, as the 2026 onboards drive it). Built for Assetto Corsa so far, as a test: the ground is Google's
-picture (choose the generated ground before handing the track on), no TV cameras yet, and the barrier tyre's credit
-(["Tire"](https://sketchfab.com/3d-models/tire-44168cfdb8044ea8b242c1734d9cb3f9) by TahirNilin, CC Attribution 4.0) goes with it.
+Corsa, BeamNG.drive and rFactor 2: six layouts, `rental` (933 m), `rental_s` (937), `rental_final_s` (930), `rental_2s`
+(933, as the 2026 onboards drive it), `short` (755) and `short_final_s` (751), on the real ground's heights, with the
+paddock, the race director's tower and the grandstand at turn 1 where they are. See [the track's README](source/track/README.md)
+for installing it and its credits, and the [changelog](CHANGELOG.md) for what is new in each version.
+
+## Renders
+
+The track as the Top Race Editor renders it from the Assetto Corsa build, the same in every game.
+
+[![The whole circuit from above](docs/renders/1-overview.jpg)](docs/renders/1-overview.jpg)
+
+| | |
+|---|---|
+| [![The grid from behind](docs/renders/2-grid.jpg)](docs/renders/2-grid.jpg) | [![The start and the paddock from turn 1](docs/renders/3-paddock.jpg)](docs/renders/3-paddock.jpg) |
+| The grid, its 34 numbered slots | The start and the paddock from turn 1 |
+
+After a build (`build/ac`), `node tools/readme_renders/render.mjs` renders them again, with the editor beside this
+repository (`../top-race-editor`, its packages installed): its own renderer, in its Electron.
 
 ## What is here
 
@@ -19,6 +32,9 @@ picture (choose the generated ground before handing the track on), no TV cameras
 | `tools/reference/terrain/` | The terrain made from them: the heights filtered of trees and roofs, and its layers. |
 | `tools/reference/video/` | An onboard lap for reference, kept locally only (see its README). |
 | `source/textures/satellite.jpg` | The editor's map: the middle 1 km of the picture. |
+| `docs/renders/` | The renders above, used on the overtake.gg page too. |
+| `overtake/OVERTAKE.md` | The overtake.gg description, to paste into its page. |
+| `tools/readme_renders/` | What renders `docs/renders` (see [Renders](#renders)). |
 
 ## Opening it
 
