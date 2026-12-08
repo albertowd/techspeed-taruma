@@ -1,0 +1,4 @@
+# The tools: python -m venv .venv, then .venv/Scripts/python -m pip install -r tools/requirements.txt (Python 3.13)
+numpy
+pillow
+shapely

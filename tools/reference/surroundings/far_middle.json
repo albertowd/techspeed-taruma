@@ -1,0 +1,18 @@
+{
+ "source": "Google Maps, zoom 17, fetched 2026-12-05 (Imagery \u00a9 Google)",
+ "area_x_z": [
+  [
+   -2048.0,
+   2048.0
+  ],
+  [
+   -2048.0,
+   2048.0
+  ]
+ ],
+ "metres_a_pixel": 1.0,
+ "size": [
+  4096,
+  4096
+ ]
+}

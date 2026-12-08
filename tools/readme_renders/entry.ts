@@ -5,7 +5,7 @@
 import { resolve } from "node:path";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { readAiFile } from "../../../top-race-editor/src/engine/acai";
-import { northOf } from "../../../top-race-editor/src/engine/layoutmap";
+import { northOf } from "../../../top-race-editor/src/engine/compass";
 import { layoutViews, overview, type Shot, trackScene, type V3, type View } from "../../../top-race-editor/src/engine/trackrender";
 import { render } from "../../../top-race-editor/src/engine-window/render";
 
@@ -43,6 +43,20 @@ async function main() {
 		return [(b[0] - a[0]) / d, 0, (b[2] - a[2]) / d];
 	};
 	const look = (eye: V3, target: V3, fov: number): View => ({ ...light, eye, target, fov });
+	// (or the views of a file instead, TRACK_VIEWS: {"out": folder, "layout": "rental", "views": [{"name", "eye": [x, y, z], "target", "fov"}]}, in the
+	// track's metres: to check a part of the track by eye against a photo)
+	const asked = process.env.TRACK_VIEWS;
+	if (asked) {
+		const job = JSON.parse(readFileSync(asked, "utf8")) as { out: string; layout?: string; views: { name: string; eye: V3; target: V3; fov: number }[] };
+		const models = drawn[job.layout ?? "rental"] as string[];
+		const made = await render(
+			scene,
+			job.views.map((v): Shot => ({ ...look(v.eye, v.target, v.fov), models, size: SIZE, format: "jpeg" })),
+		);
+		made.forEach((b, i) => writeFileSync(`${job.out}/${job.views[i]?.name}.jpg`, b));
+		console.log(`rendered ${made.length}`);
+		return;
+	}
 	// (the grid: from behind its last rows, a little to the side and up, down the straight to the start)
 	const fast = lines.get("rental") as V3[];
 	const ahead = along(fast, -12, 0);

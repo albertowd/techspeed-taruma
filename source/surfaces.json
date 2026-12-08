@@ -25,7 +25,7 @@
   "grass": {
    "targets": {
     "ac": "GRASS",
-    "beamng": "VELOPARK_GRASS",
+    "beamng": "TRACK_GRASS",
     "rf2": "grass"
    }
   },

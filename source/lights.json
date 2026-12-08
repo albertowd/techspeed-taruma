@@ -10,57 +10,7 @@
    4.0
   ]
  },
- "series": {
-  "Pole flood beams": {
-   "colour": [
-    1.0,
-    0.93,
-    0.82
-   ],
-   "strength": 1.69,
-   "range": 125.0,
-   "spot": 170.0,
-   "sharpness": 0.25,
-   "night_only": true,
-   "targets": {
-    "ac": {
-     "RANGE_GRADIENT_OFFSET": 0.5,
-     "FADE_AT": 600,
-     "FADE_SMOOTH": 60,
-     "DIFFUSE_CONCENTRATION": 0.35,
-     "SINGLE_FREQUENCY": 0.3,
-     "SHADOWS": 0
-    }
-   }
-  },
-  "Pole spill": {
-   "colour": [
-    1.0,
-    0.93,
-    0.82
-   ],
-   "strength": 0.29,
-   "range": 70.0,
-   "spot": 178.0,
-   "sharpness": 0.25,
-   "facing": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "night_only": true,
-   "targets": {
-    "ac": {
-     "RANGE_GRADIENT_OFFSET": 0.5,
-     "FADE_AT": 600,
-     "FADE_SMOOTH": 60,
-     "DIFFUSE_CONCENTRATION": 0.35,
-     "SINGLE_FREQUENCY": 0.3,
-     "SHADOWS": 0
-    }
-   }
-  }
- },
+ "series": {},
  "lights": [],
  "screens": []
 }

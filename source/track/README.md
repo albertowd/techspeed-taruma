@@ -2,7 +2,7 @@
 
 Version 0.1.0, by Alberto Wollmann Dietrich.
 
-The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, for Assetto Corsa, BeamNG.drive and rFactor 2.
+The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, for Assetto Corsa and BeamNG.drive.
 
 ## Layouts
 
@@ -23,21 +23,18 @@ Copy the `techspeed_taruma` folder into `assettocorsa/content/tracks`.
 
 Custom Shaders Patch is recommended. It adds the grass, rain effects and night lights. The track still loads without it, but those features are missing.
 
+Replays have TV cameras on every layout: from the race director's tower, the grandstand at turn 1, beside the grid and round the lap.
+
 Servers need this same version of the track.
 
 ### BeamNG.drive
 
 Drop `techspeed_taruma_beamng.zip` in BeamNG's `mods` folder as it is, without unzipping it. Every layout has its start, a time trial and an AI race.
 
-### rFactor 2
-
-Copy the `techspeed_taruma` folder from `techspeed_taruma_rf2.7z` into `rFactor 2/ModDev/Locations`, then start rFactor 2 in Mod Mode (ModDev) and pick the track there. When updating, delete the old folder first.
-
 ## Known limits
 
 - The AI lines are generated from the track geometry, not recorded from a driven lap, so AI pace may need tuning.
-- No TV cameras yet.
-- rFactor 2: only in Mod Mode for now, not yet packed for rFactor 2's normal install.
+- rFactor 2: left out of this version until it is tested again.
 
 ## Credits
 

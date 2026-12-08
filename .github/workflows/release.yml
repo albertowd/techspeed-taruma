@@ -1,8 +1,9 @@
 name: Release
 
 # Builds the track from its sources with the Top Race Editor (its release's app, EDITOR_VERSION), on main and on releases
-# only: techspeed_taruma_ac.7z for Assetto Corsa (for overtake.gg), techspeed_taruma_beamng.zip for
-# BeamNG.drive and techspeed_taruma_rf2.7z for rFactor 2 (its location, for ModDev's Locations).
+# only: techspeed_taruma_ac.7z for Assetto Corsa (for overtake.gg) and techspeed_taruma_beamng.zip for BeamNG.drive.
+# rFactor 2 is left out until it is tested again: to bring it back, add rf2 to --games and pack build/rf2/Locations
+# into techspeed_taruma_rf2.7z (7z a -t7z -mx=9) as before.
 #
 # A tag like v0.1.0 pushed, of a commit on main: the archives attached to a GitHub release, with that version's CHANGELOG
 # section as its notes. A push to main that changes the track, or run by hand on main (Actions, Release, Run workflow): the
@@ -114,18 +115,13 @@ jobs:
           7z x "$RUNNER_TEMP"/editor-zip/*.zip -o"$RUNNER_TEMP/editor" > /dev/null
           ls "$RUNNER_TEMP/editor"
 
-      - name: Build the three games
+      - name: Build the games
         run: |
           set -e
-          "$RUNNER_TEMP/editor/Top Race Editor.exe" --build --project "$GITHUB_WORKSPACE" --games ac,beamng,rf2
+          "$RUNNER_TEMP/editor/Top Race Editor.exe" --build --project "$GITHUB_WORKSPACE" --games ac,beamng
 
-      - name: Pack rFactor 2's location
-        run: |
-          set -e
-          # (7z: a third smaller than a zip, the GMTs' vertices and faces packing well)
-          (cd build/rf2/Locations && 7z a -t7z -mx=9 ../../dist/techspeed_taruma_rf2.7z techspeed_taruma > /dev/null)
-          7z t build/dist/techspeed_taruma_rf2.7z > /dev/null
-          ls -la build/dist
+      - name: The archives
+        run: ls -la build/dist
 
       - uses: actions/upload-artifact@v4
         if: github.ref_type != 'tag'
@@ -142,4 +138,3 @@ jobs:
           files: |
             build/dist/techspeed_taruma_ac.7z
             build/dist/techspeed_taruma_beamng.zip
-            build/dist/techspeed_taruma_rf2.7z

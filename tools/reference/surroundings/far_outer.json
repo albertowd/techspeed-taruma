@@ -1,0 +1,18 @@
+{
+ "source": "Esri World Imagery, zoom 14, fetched 2026-12-05 (Esri, Maxar, Earthstar Geographics)",
+ "area_x_z": [
+  [
+   -16384.0,
+   16384.0
+  ],
+  [
+   -16384.0,
+   16384.0
+  ]
+ ],
+ "metres_a_pixel": 8.0,
+ "size": [
+  4096,
+  4096
+ ]
+}

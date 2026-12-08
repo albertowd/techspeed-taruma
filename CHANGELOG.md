@@ -1,5 +1,38 @@
 # Changelog
 
+## Unreleased
+
+- Techspeed's own logo and lettering on the pit wall's banners.
+- The Techspeed logo for the track in Assetto Corsa and Content Manager.
+- rFactor 2 left out of the downloads until it is tested again.
+- Fuller, more real trees, the pines too.
+- The race director's tower, the lounge, the white shed and the kiosk: windows you see into, and rooms lit at night.
+- Assetto Corsa with Custom Shaders Patch: the trees sway in the wind.
+- Assetto Corsa with Custom Shaders Patch: the floodlights light the track at night, bright enough to drive by.
+- BeamNG.drive: TV cameras in the races, as in Assetto Corsa's replays.
+- BeamNG.drive: the trees sway in the wind.
+- Assetto Corsa: no crash loading the track with Custom Shaders Patch 0.2.
+- BeamNG.drive: grass grows on the ground round the track.
+- BeamNG.drive: the map and the compass point to the real north.
+- The pit is entered at the hairpin before the last S, as the rental karts do now.
+- Trees along the north fence, close to the long straight, as at the track.
+- Woods all round the track, as on the satellite picture: about 5,000 trees where there were 500.
+- The pit roofs in light ribbed sheets on dark grey posts, as at the track.
+- Lamps under both pit roofs, lit at night, and blue bins by the boxes, as at the track.
+- The pit lane: concrete floors under the pit roofs, and its white, yellow and dashed lines.
+- An ambulance parked by the pit exit, as at the track.
+- The water tower on a red and white lattice, the pit wall grey, blue drums by it.
+- The lounge as it is at the track, with its bar lit at night and its veranda.
+- The podium beside the lounge, with Techspeed's backdrop behind it.
+- The fences by the lounge and round the yard where they are at the track.
+- The wire fences seen from inside the track as well as from outside.
+- The yard's asphalt no longer streaked along its edges.
+- The hills and land round the track out to the horizon, seen from the tower and the grandstand, in Assetto Corsa and BeamNG.drive.
+
+## 0.2.0
+
+- Assetto Corsa: TV cameras for replays on every layout, from the race director's tower, the grandstand at turn 1, beside the grid and round the lap.
+
 ## 0.1.0
 
 - First version, for Assetto Corsa, BeamNG.drive and rFactor 2.
