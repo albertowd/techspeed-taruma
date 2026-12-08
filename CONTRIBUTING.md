@@ -34,7 +34,9 @@ kerbs, so Velopark's ROADS.md (its plan for rebuilding its older roads that way)
 | `docs/` | The README's renders in `renders` (used on the overtake.gg page too), and the track and objects maps. |
 | `overtake/OVERTAKE.md` | The overtake.gg description, to paste into its page. |
 | `tools/` | The tools beside the editor: the maps, the far land and the README's renders. See [The tools](#the-tools). |
-| `.github/workflows/` | The Release action: builds Assetto Corsa and BeamNG.drive with a release of the editor. |
+| `.github/workflows/` | The Release action: lints the tools, then builds Assetto Corsa and BeamNG.drive with a release of the editor. |
+| `pyproject.toml`, `.pre-commit-config.yaml` | The tools' lint, Ruff, and the hook that runs it before every commit. See [Linting and SonarQube](#linting-and-sonarqube). |
+| `docker-compose.yml`, `sonar-project.properties` | A SonarQube server on this machine, to scan the tools' code. |
 
 ## Opening it
 
@@ -85,6 +87,43 @@ lies under this track's `source/materials.json`, `source/textures` and `source/l
 own wins. Its Techspeed banner and backdrop are its own pictures of the editor's plain ones, in `source/textures/models`
 (`SiteBanner.png`, `SiteBackdrop.png`, the latter drawn by `tools/podium_art.py`): a picture there takes the place of
 an editor's model's own picture of the same name, in every game.
+
+## Linting and SonarQube
+
+The tools' Python is linted with [Ruff](https://docs.astral.sh/ruff/), set up in `pyproject.toml` as in Techspeed
+Kart: pyflakes, pycodestyle and bugbear (unused and shadowed names, repeated dict keys, mutable defaults, `zip()` always
+given `strict=`), with a few of pylint's checks as Ruff runs them: pylint's errors, `open()` in text mode always given
+`encoding=` (Windows otherwise writes its ANSI code page), `subprocess.run` always given `check=`, and names unpacked but
+unused marked with a leading `_`. Lines are 120 columns and may run to 140.
+
+Ruff runs before every commit, and a commit with findings stops; set it up once per clone:
+
+```
+.venv/Scripts/python -m pip install -r tools/requirements-dev.txt
+.venv/Scripts/pre-commit install    # the hook (.pre-commit-config.yaml), beside Git LFS's own
+.venv/Scripts/ruff check            # by hand, any time; --fix for what it can mend itself
+```
+
+On GitHub it runs as the first job of the Release action: with findings, nothing is built or published. Ruff's version
+is pinned in three places that must agree: `tools/requirements-dev.txt`, `.pre-commit-config.yaml` and
+`docker-compose.yml`.
+
+`docker-compose.yml` runs a [SonarQube](https://www.sonarsource.com/products/sonarqube/) Community Build on this
+machine (http://localhost:9001, with a Postgres for its data; port 9001 so it can run beside Techspeed Kart's on 9000),
+for a deeper scan of the tools' Python, the README renders' JavaScript and TypeScript and the workflows, with Ruff's
+findings alongside SonarQube's own (`sonar-project.properties`):
+
+```
+docker compose up -d --wait           # the server (the first start takes a minute or two)
+docker compose run --rm scanner       # Ruff's report into build/sonar, then the scan (about a minute)
+docker compose down                   # stop it; the results stay in the volumes (down -v deletes them)
+```
+
+The scanner needs a token: log in as admin (admin the first time; it asks for a new password), create one under
+My Account, Security (Global Analysis Token), and put it in a `.env` file beside `docker-compose.yml` as
+`SONAR_TOKEN=<token>` (`.env` is ignored by Git). The scanner sees `tools/` and `.github/` only, `tools/reference`
+covered by an empty folder (it is gigabytes of data, not code), and not `.git`, so SonarQube shows no blame
+(`sonar.scm.disabled`).
 
 ## Making a release
 

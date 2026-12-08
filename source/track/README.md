@@ -1,6 +1,6 @@
 # Techspeed Tarumã
 
-Version 0.1.0, by Alberto Wollmann Dietrich.
+Version 0.3.0, by Alberto Wollmann Dietrich.
 
 The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, for Assetto Corsa and BeamNG.drive.
 
@@ -42,4 +42,4 @@ Barrier tyre: ["Tire"](https://sketchfab.com/3d-models/tire-44168cfdb8044ea8b242
 
 Changes made to the model: reduced to fewer sides with hidden faces removed, rescaled, textures reduced in size, and the colour texture cleaned of dirt and stains.
 
-Asphalt: ["Aerial Asphalt 01"](https://polyhaven.com/a/aerial_asphalt_01) by Rob Tuytel, and concrete pavers: ["Brick Pavement 03"](https://polyhaven.com/a/brick_pavement_03) by Charlotte Baglioni, both from Poly Haven, licensed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Asphalt: ["Aerial Asphalt 01"](https://polyhaven.com/a/aerial_asphalt_01) by Rob Tuytel, and concrete pavers: ["Brick Pavement 03"](https://polyhaven.com/a/brick_pavement_03) by Charlotte Baglioni, both from Poly Haven, licensed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The ground's grass, dirt and mud up close and the trees' leaves and bark: scans from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), also CC0.

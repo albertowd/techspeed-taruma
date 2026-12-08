@@ -1,4 +1,6 @@
-"""Read Assetto Corsa kn5 models (version 6): materials, meshes in world space and dummies. From techspeed-velopark's tools/kn5io.py, its reading half."""
+"""Read Assetto Corsa kn5 models (version 6): materials, meshes in world space and dummies.
+
+From techspeed-velopark's tools/kn5io.py, its reading half."""
 import struct
 
 import numpy as np

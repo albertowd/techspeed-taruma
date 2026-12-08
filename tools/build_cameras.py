@@ -16,7 +16,12 @@ camera of a kart at the middle of its stretch, in plain colours, to check them b
 
 Needs bpy (Blender as a Python module) for its ray casting.
 """
-import configparser, copy, json, math, os, sys
+import configparser
+import copy
+import json
+import math
+import os
+import sys
 
 import bpy  # noqa: F401  (loads mathutils)
 import numpy as np
@@ -73,7 +78,8 @@ def corners(p, min_turn=25):
     h = np.unwrap(np.arctan2(seg[:, 2], seg[:, 0]))
     win = 12                                    # samples either side
     rate = (np.roll(h, -win) - np.roll(h, win))
-    rate[:win] = rate[win]; rate[-win:] = rate[-win - 1]
+    rate[:win] = rate[win]
+    rate[-win:] = rate[-win - 1]
     turning = np.abs(rate) > np.radians(8)
     out, i, n = [], 0, len(p)
     while i < n:
@@ -133,15 +139,21 @@ class Scene:
                 if not len(f):
                     continue
                 if name[:1].isdigit() and not name.startswith('1WALL'):
-                    gr_v.append(v); gr_f.append(f + n_gr); n_gr += len(v)
+                    gr_v.append(v)
+                    gr_f.append(f + n_gr)
+                    n_gr += len(v)
                     if name.startswith(('1ROAD', '1KERB')) and not name.startswith(('1ROAD_PADDOCK', '1ROAD_PATH')):
-                        rd_v.append(v); rd_f.append(f + n_rd); n_rd += len(v)
+                        rd_v.append(v)
+                        rd_f.append(f + n_rd)
+                        n_rd += len(v)
                 if not (x['visible'] and x['renderable']) or mat['blend'] or mat['name'] in SEE_THROUGH \
                         or any(w in (mat['name'] + ' ' + name).lower() for w in SEE_THROUGH_WORDS):
                     continue
                 if 0 < x['lod_out'] <= 60:      # a near copy of something with a far one
                     continue
-                occ_v.append(v); occ_f.append(f + n_occ); n_occ += len(v)
+                occ_v.append(v)
+                occ_f.append(f + n_occ)
+                n_occ += len(v)
                 occ_c.append(np.tile(colour(mat['name']), (len(f), 1)))
         cat = lambda a: np.concatenate(a)
         s.occ_v, s.occ_f, s.occ_c = cat(occ_v), cat(occ_f), cat(occ_c)
@@ -237,7 +249,6 @@ def candidates(sc, line, fwd, lay_corners, grid_zone, layout_dummies):
                     if g is not None and not sc.over_road(x, z):
                         cams.append(Cam('Start grid', (x, g + h, z), 'grid'))
     # round the lap, off the road on either side
-    n = len(line)
     seg = np.linalg.norm(np.roll(line, -1, 0) - line, axis=1)
     station = np.cumsum(seg) // STATIONS
     picks = sorted(set(np.searchsorted(station, np.unique(station))))
@@ -298,7 +309,7 @@ def choose(cost):
 
 def runs(path):
     cut = np.r_[0, np.nonzero(np.diff(path))[0] + 1, len(path)]
-    return [[int(path[a]), int(a), int(b)] for a, b in zip(cut[:-1], cut[1:])]
+    return [[int(path[a]), int(a), int(b)] for a, b in zip(cut[:-1], cut[1:], strict=True)]
 
 
 def merge_short(rs, cost):
@@ -306,7 +317,7 @@ def merge_short(rs, cost):
     changed = True
     while changed and len(rs) > 1:
         changed = False
-        for j, (c, a, b) in enumerate(rs):
+        for j, (_, a, b) in enumerate(rs):
             if b - a >= MIN_RUN:
                 continue
             opts = []
@@ -420,13 +431,14 @@ def build(lay, render=False):
                 nxt = [j + 1 for j, (ca, cb, _) in enumerate(lay_corners) if ca >= a]
                 cam.name = 'Before turn %d' % nxt[0] if nxt else 'Last straight'
     outs = [pos[rs[j + 1][1]] for j in range(len(rs) - 1)] + [1.]
-    rs = [r + [o] for r, o in zip(rs, outs)]
+    rs = [r + [o] for r, o in zip(rs, outs, strict=True)]
     rs[0][1] = 0
     text = '[HEADER]\nVERSION=3\nCAMERA_COUNT=%d\nSET_NAME=TV\n\n' % len(rs)
     text += '\n'.join(section(i, cams[r[0]], r, line, np.r_[0., pos[1:]], dist) for i, r in enumerate(rs))
     out = os.path.join(SOURCE, lay, 'data', 'cameras.ini')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', newline='\n').write(text)
+    with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(text)
     kinds = {}
     for c, *_ in rs:
         kinds[cams[c].kind] = kinds.get(cams[c].kind, 0) + 1
@@ -475,7 +487,7 @@ def draw(lay, sc, cams, rs, line, dist, total):
     tw, th = shots[0].size
     sheet = Image.new('RGB', (cols * tw, -(-len(shots) // cols) * (th + 18)), (255, 255, 255))
     sd = ImageDraw.Draw(sheet)
-    for j, (sh, (c, a, b, _)) in enumerate(zip(shots, rs)):
+    for j, (sh, (c, a, b, _)) in enumerate(zip(shots, rs, strict=True)):
         x, y = (j % cols) * tw, (j // cols) * (th + 18)
         sheet.paste(sh, (x, y + 18))
         sd.text((x + 4, y + 2), '%d %s (%d m)' % (j, cams[c].name, (b - a) * total / len(line)), font=f, fill=(0, 0, 0))
@@ -524,7 +536,7 @@ def render(sc, shots):
     ko, cam = _scene_obj[key]
     out = []
     bl = lambda p: Vector((p[0], -p[2], p[1]))
-    for c, near, mid, d in shots:
+    for c, _near, mid, _d in shots:
         ko.location = bl(mid)
         cam.location = bl(c.pos)
         look = bl(mid + (0, .5, 0)) - cam.location

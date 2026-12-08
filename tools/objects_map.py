@@ -7,7 +7,9 @@ The grass, the trees and the roads are background colours (the trees too many to
 buildings, grandstands, tyre walls, fences, walls, light poles and drums are drawn each, named as
 the editor names them (its objects' names: RACE_TOWER_1, TYRES_3, POLE_2, PIT_WALL_1).
 """
-import json, os, sys
+import json
+import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -157,7 +159,7 @@ def main(out):
                 labels.append((text, c[0], c[1] - 2.5, 10, COLOURS['object'], False))
         elif model.startswith(('fence', 'wall')):
             kind = 'fence' if model.startswith('fence') else 'wall'
-            for a, b in zip(P[:-1], P[1:]):
+            for a, b in zip(P[:-1], P[1:], strict=True):
                 d.line([to_px(*a), to_px(*b)], fill=COLOURS[kind], width=3)
             labels.append((name, *middle_of(P), 10, COLOURS[kind], True))
         else:

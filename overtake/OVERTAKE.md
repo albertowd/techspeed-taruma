@@ -1,5 +1,5 @@
 Title: Techspeed Tarumã
-Version: 0.1.0
+Version: 0.3.0
 Tag line: The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, with six layouts and a 34-kart grid.
 
 ----- paste everything below into the description -----
@@ -37,11 +37,15 @@ The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, bu
 
 [LIST]
 [*]34 numbered grid slots and 34 pit boxes on every layout.
-[*]Race director's tower, grandstand at turn 1, covered paddock and pit buildings, placed as they are at the real track.
+[*]Race director's tower, grandstand at turn 1, lounge, podium, covered paddock and pit buildings, placed as they are at the real track, with windows you see into and rooms lit at night.
 [*]Tyre walls on the real barrier lines, and rubber laid on the racing lines.
 [*]Each layout closes its unused roads with cones.
 [*]AI lines and pit lanes on every layout.
-[*]3D grass, rain effects and night lights with Custom Shaders Patch.
+[*]TV cameras for replays on every layout: from the race director's tower, the grandstand at turn 1, beside the grid and round the lap.
+[*]Woods all round the track as on the satellite picture, and the hills and land out to the horizon.
+[*]The sun, moon and stars where they are over the real track.
+[*]Real grass, dirt and mud up close, with dark mud in the hollows where rain would stand.
+[*]3D grass, rain effects, trees swaying in the wind and floodlights bright enough to drive by at night with Custom Shaders Patch.
 [/LIST]
 
 [SCREENSHOT: ../docs/renders/3-paddock.jpg]
@@ -60,7 +64,6 @@ Servers need this same version of the track.
 
 [LIST]
 [*]The AI lines are generated from the track's shape, not recorded from a driven lap, so AI pace may need tuning.
-[*]No TV cameras yet.
 [/LIST]
 
 [HEADING=2]Credits[/HEADING]
@@ -68,4 +71,5 @@ Servers need this same version of the track.
 [LIST]
 [*]Barrier tyre: [URL='https://sketchfab.com/3d-models/tire-44168cfdb8044ea8b242c1734d9cb3f9']"Tire"[/URL] by [URL='https://sketchfab.com/TahirNilin']TahirNilin[/URL], licensed under [URL='http://creativecommons.org/licenses/by/4.0/']CC Attribution 4.0[/URL]. Changes made to the model: reduced to fewer sides with hidden faces removed, rescaled, textures reduced in size, and the colour texture cleaned of dirt and stains.
 [*]Asphalt: [URL='https://polyhaven.com/a/aerial_asphalt_01']"Aerial Asphalt 01"[/URL] by Rob Tuytel, and concrete pavers: [URL='https://polyhaven.com/a/brick_pavement_03']"Brick Pavement 03"[/URL] by Charlotte Baglioni, both from Poly Haven, licensed under [URL='https://creativecommons.org/publicdomain/zero/1.0/']CC0[/URL].
+[*]The ground's grass, dirt and mud up close and the trees' leaves and bark: scans from [URL='https://ambientcg.com']ambientCG[/URL] and [URL='https://polyhaven.com']Poly Haven[/URL], also CC0.
 [/LIST]

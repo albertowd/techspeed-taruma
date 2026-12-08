@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
+- The sun, moon and stars where they are over the real track, in BeamNG.drive and in Assetto Corsa.
+- Assetto Corsa: the grass no longer shines like metal in the sun.
+- BeamNG.drive: the floodlights come on as the sun goes down, as in Assetto Corsa, not only once it has set.
+- Bare ground is dry dirt, with dark mud in the hollows where rain would stand, in both games.
+- Real grass, dirt and mud up close on the ground, in both games, no longer a blur in Assetto Corsa.
+- The ground beside the roads is grass or brown bare earth, no longer grey like paving.
+- The painted lines and marks show the asphalt's fine grain up close, not a blur.
+- Assetto Corsa: the kerbs show a fine grain up close too.
 - Techspeed's own logo and lettering on the pit wall's banners.
 - The Techspeed logo for the track in Assetto Corsa and Content Manager.
 - rFactor 2 left out of the downloads until it is tested again.
@@ -9,6 +17,7 @@
 - The race director's tower, the lounge, the white shed and the kiosk: windows you see into, and rooms lit at night.
 - Assetto Corsa with Custom Shaders Patch: the trees sway in the wind.
 - Assetto Corsa with Custom Shaders Patch: the floodlights light the track at night, bright enough to drive by.
+- Assetto Corsa: TV cameras for replays on every layout, from the race director's tower, the grandstand at turn 1, beside the grid and round the lap.
 - BeamNG.drive: TV cameras in the races, as in Assetto Corsa's replays.
 - BeamNG.drive: the trees sway in the wind.
 - Assetto Corsa: no crash loading the track with Custom Shaders Patch 0.2.
@@ -27,11 +36,8 @@
 - The fences by the lounge and round the yard where they are at the track.
 - The wire fences seen from inside the track as well as from outside.
 - The yard's asphalt no longer streaked along its edges.
+- Rental with 2 S: the full row of six cones at its first S, as on Rental with S.
 - The hills and land round the track out to the horizon, seen from the tower and the grandstand, in Assetto Corsa and BeamNG.drive.
-
-## 0.2.0
-
-- Assetto Corsa: TV cameras for replays on every layout, from the race director's tower, the grandstand at turn 1, beside the grid and round the lap.
 
 ## 0.1.0
 

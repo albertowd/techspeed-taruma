@@ -92,7 +92,8 @@ colour texture cleaned of dirt and stains.
 
 Asphalt: ["Aerial Asphalt 01"](https://polyhaven.com/a/aerial_asphalt_01) by Rob Tuytel, and concrete pavers:
 ["Brick Pavement 03"](https://polyhaven.com/a/brick_pavement_03) by Charlotte Baglioni, both from Poly Haven, licensed
-under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The ground's grass, dirt and mud up close and the
+trees' leaves and bark: scans from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), also CC0.
 
 Ground heights: Google's Elevation API. The editor's map in this repository (`source/textures/satellite.jpg`): Google's
 satellite imagery, (c) Google and its providers. The land round the track is painted from Google's satellite imagery

@@ -8,6 +8,7 @@ name: Release
 # A tag like v0.1.0 pushed, of a commit on main: the archives attached to a GitHub release, with that version's CHANGELOG
 # section as its notes. A push to main that changes the track, or run by hand on main (Actions, Release, Run workflow): the
 # same build, its archives kept as the run's artifact only. A main commit with a release's tag is built by its tag alone.
+# Ruff lints the tools first (the lint job): with findings, nothing is built or published.
 
 on:
   push:
@@ -19,6 +20,8 @@ on:
       - '**.md'
       - 'docs/**'
       - '.gitignore'
+      - 'docker-compose.yml'
+      - 'sonar-project.properties'
   workflow_dispatch:
 
 concurrency:
@@ -30,7 +33,7 @@ permissions:
 
 env:
   # the editor that builds the track: a release of albertowd/top-race-editor
-  EDITOR_VERSION: v0.2.2
+  EDITOR_VERSION: v0.3.0
 
 jobs:
   # whether there is anything to build: on main and on releases only
@@ -66,8 +69,36 @@ jobs:
           fi
           echo "build=$build" >> "$GITHUB_OUTPUT"
 
-  release:
+  # Ruff, the same check as the pre-commit hook (.pre-commit-config.yaml): a build with findings stops here, before the
+  # editor's build and before anything is published
+  lint:
     needs: wanted
+    if: needs.wanted.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/requirements-dev.txt
+
+      - name: Install pre-commit
+        run: python -m pip install -r tools/requirements-dev.txt
+
+      - name: Ruff
+        env:
+          RUFF_OUTPUT_FORMAT: github     # the findings as annotations on the run's page
+        run: pre-commit run --all-files
+
+  release:
+    needs: [wanted, lint]
     if: needs.wanted.outputs.build == 'true'
     # (the editor's app is Windows')
     runs-on: windows-latest

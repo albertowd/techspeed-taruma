@@ -14,3 +14,10 @@ tools/reference/video/*
 __pycache__/
 *.pyc
 .venv/
+
+# SonarQube: the scanner token (docker-compose.yml) and its work folder
+.env
+.scannerwork/
+
+# Ruff
+.ruff_cache/

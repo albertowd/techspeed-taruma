@@ -30,7 +30,8 @@ def star(d, cx, cy, arm, bar, edge):
             ux, uy = math.cos(a), -math.sin(a)
             vx, vy = -uy, ux
             L, B = arm + grow, bar / 2 + grow
-            d.polygon([(cx + ux * s * L + vx * t * B, cy + uy * s * L + vy * t * B) for s, t in ((1, 1), (1, -1), (-1, -1), (-1, 1))], fill=fill)
+            corners = ((1, 1), (1, -1), (-1, -1), (-1, 1))
+            d.polygon([(cx + ux * s * L + vx * t * B, cy + uy * s * L + vy * t * B) for s, t in corners], fill=fill)
     # (the rod, and the snake round it)
     rod = bar * 0.12
     d.rectangle([cx - rod, cy - arm * 0.8, cx + rod, cy + arm * 0.8], fill=WHITE)

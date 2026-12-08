@@ -1,7 +1,8 @@
 """Draw the track from above with the name of every road and kerb on it, to talk about them by
 name: python tools/track_map.py [out.png]. Reads the Assetto Corsa build in build/ac (the Top Race
 Editor builds it), north up, as it lies on the ground (tools/compass.py). From techspeed-velopark's."""
-import os, sys
+import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -132,7 +133,8 @@ def main(out):
     d.text((W - 20 - 50 * SCALE, 72), '50 m', font=font(17), fill=(20, 20, 20))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, optimize=True)
-    print('%s: %d roads, %d concrete or paved, %d kerbs, %dx%d' % (os.path.relpath(out, ROOT), len(roads), len(concrete), len(kerb_shapes), W, H))
+    print('%s: %d roads, %d concrete or paved, %d kerbs, %dx%d'
+          % (os.path.relpath(out, ROOT), len(roads), len(concrete), len(kerb_shapes), W, H))
 
 
 if __name__ == '__main__':

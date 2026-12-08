@@ -4627,6 +4627,11 @@
    "paint": "used",
    "rubber": "used"
   },
+  "place": {
+   "latitude": -30.050694,
+   "longitude": -51.0205,
+   "utc_offset": -3.0
+  },
   "layouts": {
    "rental": {
     "grid": [
@@ -19165,6 +19170,7 @@
     "heading": 0.0,
     "collision": "dynamic",
     "layouts": [
+     "rental_2s",
      "rental_s"
     ]
    },
@@ -19190,6 +19196,7 @@
     "heading": 0.0,
     "collision": "dynamic",
     "layouts": [
+     "rental_2s",
      "rental_s"
     ]
    },
@@ -19215,6 +19222,7 @@
     "heading": 0.0,
     "collision": "dynamic",
     "layouts": [
+     "rental_2s",
      "rental_s"
     ]
    },

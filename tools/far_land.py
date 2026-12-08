@@ -86,7 +86,7 @@ def heights(half, step, out, skip=-1.):
         ans = json.loads(fetch(f'{ELEVATION}?{q}', k))
         if ans.get('status') != 'OK':
             raise SystemExit(f"Google Elevation: {ans.get('status')} {ans.get('error_message', '')}")
-        for (x, z, a, o), r in zip(chunk, ans['results']):
+        for (x, z, a, o), r in zip(chunk, ans['results'], strict=True):
             rows.append([x, z, round(a, 7), round(o, 7), round(r['elevation'], 3), round(r.get('resolution', 0), 2)])
         print(f'{min(b + BATCH, len(pts))}/{len(pts)}', flush=True)
     doc = {'source': 'Google Elevation (© Google)', 'fetched': time.strftime('%Y-%m-%d'), 'grid_m': step,
@@ -144,7 +144,8 @@ def google(half, mpp, zoom, out):
             im = np.asarray(Image.open(io.BytesIO(fetch(f'{STATIC}?{q}', k))).convert('RGB'))
             mos[j * sy * 2:(j + 1) * sy * 2, i * sx * 2:(i + 1) * sx * 2] = im[LOGO * 2:(SIZE - LOGO) * 2]
             print(f'{j * nx + i + 1}/{nx * ny}', flush=True)
-    return sampled(mos, px0 * 2, py0 * 2, zoom + 1, half, mpp), f'Google Maps, zoom {zoom}, fetched {time.strftime("%Y-%m-%d")} (Imagery © Google)'
+    credit = f'Google Maps, zoom {zoom}, fetched {time.strftime("%Y-%m-%d")} (Imagery © Google)'
+    return sampled(mos, px0 * 2, py0 * 2, zoom + 1, half, mpp), credit
 
 
 def esri(half, mpp, zoom, out):

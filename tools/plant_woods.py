@@ -13,7 +13,11 @@ big ones and young eucalyptus among them, as the ones planted by hand; farther o
 growing with the distance (fewer trees for the same canopy) to RANGE metres from the roads; in the eucalyptus plantation west of
 the circuit's hairpin, tall eucalyptus. --dry plants nothing, --picture draws them over the satellite picture to check by eye.
 """
-import argparse, json, math, os, re
+import argparse
+import json
+import math
+import os
+import re
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -63,7 +67,7 @@ def inside(p, ring):
     """Whether the point x, z is inside the ring."""
     x, z = p
     hit = False
-    for (x1, z1), (x2, z2) in zip(ring, ring[1:] + ring[:1]):
+    for (x1, z1), (x2, z2) in zip(ring, ring[1:] + ring[:1], strict=True):
         if (z1 > z) != (z2 > z) and x < x1 + (z - z1) * (x2 - x1) / (z2 - z1):
             hit = not hit
     return hit
@@ -163,7 +167,7 @@ def distance_from(points, g, step=4.):
 
 def pick(rng, mix):
     u, acc = rng.random(), 0.
-    for start, share in mix:
+    for start, share in mix:  # noqa: B007  (start is the one the loop stops at, used after it)
         acc += share
         if u <= acc:
             break
