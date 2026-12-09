@@ -6,6 +6,12 @@ The kart track at the Autódromo Internacional de Tarumã, in Viamão, Brazil, m
 Corsa and BeamNG.drive: six layouts on the real ground's heights, with the paddock, the race director's tower
 and the grandstand at turn 1 where they are. Download it from [GitHub's releases](https://github.com/albertowd/techspeed-taruma/releases).
 
+## Video
+
+[![Techspeed Kart 0.3.0 at Tarumã 0.3.0, in Assetto Corsa and BeamNG.drive](https://img.youtube.com/vi/BKfkWW4a5so/hqdefault.jpg)](https://youtu.be/BKfkWW4a5so)
+
+The Techspeed Kart 0.3.0 at Techspeed Tarumã 0.3.0, in Assetto Corsa and BeamNG.drive, [on YouTube](https://youtu.be/BKfkWW4a5so).
+
 ## Renders
 
 The track as the Top Race Editor renders it from the Assetto Corsa build, the same in every game.

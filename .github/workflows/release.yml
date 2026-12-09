@@ -33,7 +33,7 @@ permissions:
 
 env:
   # the editor that builds the track: a release of albertowd/top-race-editor
-  EDITOR_VERSION: v0.3.0
+  EDITOR_VERSION: v0.3.1
 
 jobs:
   # whether there is anything to build: on main and on releases only
