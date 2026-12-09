@@ -11,10 +11,10 @@ What changed in each version is in the [CHANGELOG](CHANGELOG.md): note each chan
 its top, one line per change, written for the players: what they will see or feel, not how it was made. What is still to
 be done is in the [TODO](TODO.md), in the same format: move an item to the changelog when it is done.
 
-The track's data is in the editor's format, the same for every game: Techspeed Velopark's
-[TRACK_FORMAT.md](https://github.com/albertowd/techspeed-velopark/blob/main/TRACK_FORMAT.md) describes it, as the editor
+The track's data is in the editor's format, the same for every game: the editor's
+[TRACK_FORMAT.md](https://github.com/albertowd/top-race-editor/blob/main/TRACK_FORMAT.md) describes it, as the editor
 reads and writes it. Tarumã's roads were drawn in the editor from the start, each one curve with its widths, lines and
-kerbs, so Velopark's ROADS.md (its plan for rebuilding its older roads that way) has nothing to do here.
+kerbs.
 
 ## What is here
 
