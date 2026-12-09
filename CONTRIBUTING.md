@@ -9,8 +9,7 @@ makes a release with it (see [Making a release](#making-a-release)).
 
 What changed in each version is in the [CHANGELOG](CHANGELOG.md): note each change under the next version's section at
 its top, one line per change, written for the players: what they will see or feel, not how it was made. What is still to
-be done is in the [TODO](TODO.md), in the same format: move an item to the changelog when it is done. What is broken or
-waiting for an answer is in [BUGS](BUGS.md), each with its status.
+be done is in the [TODO](TODO.md), in the same format: move an item to the changelog when it is done.
 
 The track's data is in the editor's format, the same for every game: Techspeed Velopark's
 [TRACK_FORMAT.md](https://github.com/albertowd/techspeed-velopark/blob/main/TRACK_FORMAT.md) describes it, as the editor
@@ -131,8 +130,8 @@ Every release follows the rules in steps 1, 3 and 4; don't tag until they all ho
 
 1. **Consolidate the changelog.** The `## Unreleased` section at the top of [CHANGELOG.md](CHANGELOG.md) becomes
    `## <version>`, the version being released; the release stops without it, and the Release action uses it as the
-   release notes. Only finished work goes in: what is half done or doesn't work yet goes back to `TODO.md` (or
-   `BUGS.md`), not into the release notes. One line per change, written for the players, each said once (a fix to
+   release notes. Only finished work goes in: what is half done or doesn't work yet goes back to `TODO.md`, not
+   into the release notes. One line per change, written for the players, each said once (a fix to
    something new in the same release is not a line of its own).
    Each line short and plain, within 160 columns: what the players see or feel, not how it was made.
 2. Run `.\release.ps1 -Version <version>`. It sets the version in the track's README, layout files and Custom Shaders
@@ -147,10 +146,10 @@ Every release follows the rules in steps 1, 3 and 4; don't tag until they all ho
    `source/track/ui`; the layouts' previews and outlines come from the editor's build. `docs/social_preview.jpg` (the
    repository's picture on GitHub) is made by hand: make it again if the track in it changed. Upload the new social
    preview to GitHub (Settings, Social preview) and the new renders to overtake.gg.
-4. **Revise every document.** Read `README.md`, `CONTRIBUTING.md`, `TODO.md`, `BUGS.md`, the track's own
+4. **Revise every document.** Read `README.md`, `CONTRIBUTING.md`, `TODO.md`, the track's own
    `source/track/README.md` and `overtake/OVERTAKE.md` (its `Version:` line too) through against the release and fix
    what is stale: layouts, features, figures, file names, install steps, known issues. A finished `TODO.md` item goes
-   into the changelog; a fixed bug leaves `BUGS.md`.
+   into the changelog.
 5. Commit, then tag and push the tag:
 
    ```

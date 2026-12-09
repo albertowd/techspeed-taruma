@@ -66,7 +66,7 @@ race.
 - The AI lines are generated from the track geometry, not recorded from a driven lap, so AI pace may need tuning.
 - rFactor 2: not in the downloads until it is tested again.
 
-What is still to be done is in the [TODO](TODO.md), and what is still to fix in [BUGS](BUGS.md).
+What is still to be done is in the [TODO](TODO.md).
 
 ## Track map
 
