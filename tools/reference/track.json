@@ -4998,23 +4998,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 82.996,
-       "z": 83.502
+       "x": 77.444,
+       "z": 89.032
       },
       "right": {
-       "x": 83.181,
-       "z": 72.503
+       "x": 80.773,
+       "z": 74.201
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 34.743,
-       "z": 98.667
+       "x": 40.855,
+       "z": 97.662
       },
       "right": {
-       "x": 35.225,
-       "z": 109.656
+       "x": 41.499,
+       "z": 109.244
       }
      }
     ],
@@ -6539,23 +6539,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 81.259,
-       "z": 83.376
+       "x": 75.435,
+       "z": 88.28
       },
       "right": {
-       "x": 82.431,
-       "z": 72.438
+       "x": 79.869,
+       "z": 73.741
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 33.466,
-       "z": 84.669
+       "x": 40.87,
+       "z": 81.463
       },
       "right": {
-       "x": 34.615,
-       "z": 95.609
+       "x": 39.976,
+       "z": 94.432
       }
      }
     ],
@@ -8115,23 +8115,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 80.164,
-       "z": 27.302
+       "x": 81.076,
+       "z": 30.157
       },
       "right": {
-       "x": 72.576,
-       "z": 35.266
+       "x": 72.56,
+       "z": 38.611
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 94.102,
-       "z": 90.994
+       "x": 97.876,
+       "z": 87.236
       },
       "right": {
-       "x": 96.78,
-       "z": 101.663
+       "x": 101.297,
+       "z": 98.215
       }
      }
     ],
@@ -9444,23 +9444,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 79.274,
-       "z": 26.48
+       "x": 80.233,
+       "z": 29.327
       },
       "right": {
-       "x": 71.821,
-       "z": 34.571
+       "x": 71.827,
+       "z": 37.891
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 91.997,
-       "z": 91.473
+       "x": 95.937,
+       "z": 88.122
       },
       "right": {
-       "x": 94.354,
-       "z": 102.217
+       "x": 99.032,
+       "z": 99.198
       }
      }
     ],
@@ -10809,23 +10809,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 84.656,
-       "z": 83.461
+       "x": 79.394,
+       "z": 89.506
       },
       "right": {
-       "x": 83.83,
-       "z": 72.492
+       "x": 81.644,
+       "z": 74.575
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 32.386,
-       "z": 98.763
+       "x": 38.49,
+       "z": 97.987
       },
       "right": {
-       "x": 32.821,
-       "z": 109.755
+       "x": 39.082,
+       "z": 109.572
       }
      }
     ],
@@ -12392,23 +12392,23 @@
      {
       "name": "AC_TIME_1",
       "left": {
-       "x": 82.887,
-       "z": 83.499
+       "x": 77.26,
+       "z": 89.091
       },
       "right": {
-       "x": 83.197,
-       "z": 72.504
+       "x": 80.74,
+       "z": 74.294
       }
      },
      {
       "name": "AC_TIME_2",
       "left": {
-       "x": 30.788,
-       "z": 85.121
+       "x": 38.022,
+       "z": 81.375
       },
       "right": {
-       "x": 32.639,
-       "z": 95.964
+       "x": 37.861,
+       "z": 93.974
       }
      }
     ],
@@ -16073,6 +16073,28 @@
      }
     ],
     "heading": 0.285,
+    "collision": "static"
+   },
+   {
+    "name": "START_ARM_1",
+    "model": "start_arm",
+    "curve": [
+     {
+      "p": [
+       1.28,
+       5.26
+      ],
+      "in": [
+       0.0,
+       0.0
+      ],
+      "out": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "heading": -1.2584,
     "collision": "static"
    },
    {
@@ -70412,7 +70434,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   },
   "rental_2s": {
@@ -70422,7 +70445,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   },
   "rental_final_s": {
@@ -70432,7 +70456,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   },
   "rental_s": {
@@ -70442,7 +70467,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   },
   "short": {
@@ -70452,7 +70478,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   },
   "short_final_s": {
@@ -70462,7 +70489,8 @@
     "track_kerbs",
     "track_lines",
     "track_objects",
-    "track_trees"
+    "track_trees",
+    "track_start_arm_1"
    ]
   }
  }

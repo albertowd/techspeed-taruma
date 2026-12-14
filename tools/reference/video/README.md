@@ -13,6 +13,8 @@ someone else's footage.
 | `onboard_2022-11-21_w75XqaFxFFQ.webm` | "5a Etapa Gaucho de Kart 2022 - Bateria 1", by Felipe Leite, <https://www.youtube.com/watch?v=w75XqaFxFFQ>: 13:35, 1920 by 1080 at 30, picture only. A camera fixed to the kart's nose: 18 laps of 44.7 s, by `1ROAD_LINK_NORTH`. The track's roughness (waves, bumps, its map) was measured from it and the March onboard. |
 | `onboard_2026-03-15_awDK_iLLbWc.webm` | "Primeira vez correndo em Tarumã", by LeandroWagner, 15 March 2026, <https://www.youtube.com/watch?v=awDK_iLLbWc>: 27:29, 2560 by 1440 at 60, picture only. Laps from a helmet; no building's inside. |
 
+| `onboard_2018-10-22_SkcARg3FIXI_first10s.webm` | "Treino Tarumã - Shifter", by Diego Diehl, 22 October 2018 (driven on the 21st): <https://www.youtube.com/watch?v=SkcARg3FIXI>. Its first 10 s of 7:28 only, 3840 by 2160 at 30 frames a second, picture only (VP9). A shifter kart onto the start straight under the old start light, since taken down. |
+| `start_lights_2018/sNN.jpg`, `dense/dNN.jpg` | That one a still every half second (still N at (N - 1) / 2 s), and from 5 s to 8.5 s, as the kart passes under the light, ten a second (dN at 5 + (N - 1) / 10 s). |
 | `onboard360_2026-04-11_9lLhlis0DHA.webm` | "360⁰ - Kartleader Team 11/04/2026 - Tarumã", by Altair Borges, 11 April 2026: <https://www.youtube.com/watch?v=9lLhlis0DHA>. 22:26, a 360° camera behind the driver: 3840 by 2160 at 30 frames a second, picture only (VP9), equirectangular (the whole sphere in 16:9, forward in its middle). |
 
 The 360° one's last minute (21:16 to the end) goes along the long straight by the north fence, round `1ROAD_MAIN_4` and
@@ -51,6 +53,12 @@ the fence's corner and, that day, a bigger ambulance beside the panel.
 
 YouTube cuts an old yt-dlp off part way (HTTP 403): a current one, with `--js-runtimes node`, fetches them whole.
 
+The October 2018 one shows the old start light over the start line, as the editor's `start_arm` model is made: a white
+arm of a box section from the north side of the straight, curving over to a beam across the track; under its end three
+heads of two red lamps, then two single lamps, a green-ish one and an amber one, each on a short stem; on its face to the
+grid a white sign of Tarumã between two chequered bands, and one of the Escola Gaúcha de Pilotos in blue. Its sizes were
+measured against the start line under it, 7 m across (`dense/d14.jpg` the whole arm, `d18.jpg` its lamps from under it).
+
 Both laps turn left at `1ROAD_LINK_51` (the older asphalt through the infield), the end of `1ROAD_MAIN_4`'s first bend closed
 by cones, and `1ROAD_LINK_NORTH` is closed by cones after `1ROAD_MAIN_3`'s left.
 
@@ -60,4 +68,8 @@ Fetched again with:
 yt-dlp -f 315 -o "onboard_2026-03-14_%(id)s.%(ext)s" "https://www.youtube.com/watch?v=-m0oOhG1M3M"
 ffmpeg -ss 64 -t 58 -i onboard_2026-03-14_-m0oOhG1M3M.webm -vf "fps=1/2" -q:v 3 "lap_2/lap2_%02d.jpg"
 yt-dlp --js-runtimes node -f 313 -o "onboard360_2026-04-11_%(id)s.%(ext)s" "https://www.youtube.com/watch?v=9lLhlis0DHA"
+yt-dlp --js-runtimes node -f 313 -o "full_%(id)s.webm" "https://www.youtube.com/watch?v=SkcARg3FIXI"    # stopped by a 403 past its first minute: enough
+ffmpeg -i full_SkcARg3FIXI.webm -t 10 -c copy onboard_2018-10-22_SkcARg3FIXI_first10s.webm
+ffmpeg -i onboard_2018-10-22_SkcARg3FIXI_first10s.webm -vf fps=2 -q:v 2 start_lights_2018/s%02d.jpg
+ffmpeg -ss 5 -t 3.5 -i onboard_2018-10-22_SkcARg3FIXI_first10s.webm -vf fps=10 -q:v 2 start_lights_2018/dense/d%02d.jpg
 ```

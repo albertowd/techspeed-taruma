@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The old start light over the start line, on its white arm, its lamps counting down the start in both games.
+- Every layout's lap split into three sectors of the same length.
+
 ## 0.3.0
 
 - The sun, moon and stars where they are over the real track, in BeamNG.drive and in Assetto Corsa.
