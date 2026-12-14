@@ -45,7 +45,7 @@ jobs:
     outputs:
       build: ${{ steps.wanted.outputs.build }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: wanted
@@ -79,11 +79,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -108,13 +108,13 @@ jobs:
         # (bash waits for the editor's windowed program; PowerShell would not)
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # (the Git LFS files from the cache where they have not changed, to spare the LFS bandwidth)
       - name: List the Git LFS files
         run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-assets-id
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .git/lfs
           key: lfs-${{ hashFiles('.lfs-assets-id') }}
@@ -154,14 +154,14 @@ jobs:
       - name: The archives
         run: ls -la build/dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.ref_type != 'tag'
         with:
           name: techspeed_taruma
           path: build/dist/*
           retention-days: 14
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         if: github.ref_type == 'tag'
         with:
           name: ${{ steps.version.outputs.version }}
