@@ -1,0 +1,263 @@
+# Techspeed Tarumã's video: about a minute and a quarter of the track itself, the same in Assetto Corsa and
+# BeamNG.drive, by day and by night: a race of rental karts from the grid, seen from the track's own places (its
+# grandstand, its kerbs, the sponsors' paint, the water box, the start arm), then a wide orbit round the track as the
+# day turns to night. Borrowed from Techspeed Kart's comparison video (its repository beside this one).
+#
+# Change it and run python tools/video_storyboard.py taruma: it checks it, finds each scene's place on the lap and
+# draws build/video/taruma/storyboard.png to look at (the map with every scene, and the timeline), and writes what
+# the games' camera players read (build/video/taruma/storyboard.json).
+#
+# Places along the lap ("at"): "start" (the grid and the start), "finish" (the line, a lap later), "corner N" (the
+# lap's corners, numbered from the start as tools/video_storyboard.py finds them on the AI line: the preview numbers
+# them), "<metres> m" (that far along the lap from the start line; past the lap's 934 m, the second lap), or "centre"
+# (the middle of the layout). The scenes go by kart 0's lap (6th on the grid); the others are the AI's.
+
+[video]
+title = "Techspeed Tarumã 0.4.0"     # the video's file name: the track's version in it
+track = "techspeed_taruma"
+layout = "rental"
+kart = "techspeed_rental_13hp"
+karts = 10                          # kart 0 (the one the scenes go by) and 9 of the AI's: BeamNG ran 29-40 fps with 34
+grid = 6                            # kart 0's place on the grid: in the pack
+laps = 15
+fps = 60
+size = [5160, 2160]                 # the ultrawide recordings (3440 x 1440) at 1.5x: YouTube's 4K encode
+# utc_offset = -3                  # the track's hours from UTC, for AC's sky (left out: the longitude's nearest hour)
+
+[time]                              # the times of day the scenes are set at (24 h, the track's own time)
+day = "13:00"
+night = "22:30"                     # the floodlights are on from dusk
+
+# --- Cameras --------------------------------------------------------------------------------------------------------
+# onboard     one of the kart's own cameras (the kart repository's tools/kart_model.py ONBOARD_CAMERAS, by name), or
+#             the game's "driver" view
+# chase       the game's chase camera, behind the kart
+# orbit       round the kart ("around" = "kart") or a place ("around" = "centre"): from_deg to to_deg over the scene
+#             (0 = ahead of the kart, or north of the place; positive: round to the right, clockwise from above),
+#             radius and height in metres, fov in degrees (vertical)
+# flythrough  along the lap: the camera runs from from_m to to_m metres along it (from the scene's place; negative:
+#             before it), side metres off the line (positive: the outside of the corner it's at, elsewhere right of
+#             the line going round; negative: the other side), height over the track, and looks at the kart
+# fixed       fixed to the track: its eye at eye_from, [x, z, metres over the track] in the track's axes (x west, z
+#             north: the editor's), easing to eye_to over the scene if given; it looks at the kart, or at look_from
+#             (easing to look_to) if given
+# kart        (any camera, or a scene) the kart it rides on, goes round or looks at: 0 (default) to karts - 1
+
+[camera.grid_side]                  # the start: high by the race tower, the whole grid below it, the pits behind
+type = "fixed"
+eye_from = [-3.0, -11.5, 7.0]
+eye_to = [-1.0, -10.5, 7.0]
+fov = 40
+
+[camera.grandstand]                 # turn 1 from the grandstand's top steps, the pack braking into it
+type = "fixed"
+eye_from = [-74.5, 38.5, 4.8]
+eye_to = [-74.0, 40.0, 4.8]
+fov = 36
+
+[camera.lubrax]                     # over the LUBRAX paint, the karts running across it
+type = "fixed"
+eye_from = [14.1, 38.5, 3.2]
+eye_to = [17.2, 36.0, 3.0]
+look_from = [15.5, 30.7, 0.0]
+look_to = [15.0, 29.5, 0.0]
+fov = 44
+
+[camera.kerb_low]                   # down on the grass past turn 2's inside kerb: the kerb's paint, the karts on it
+type = "fixed"
+eye_from = [91.9, 73.0, 0.3]
+eye_to = [90.0, 73.8, 0.3]
+fov = 42
+
+[camera.hairpin_tripod]             # outside the far hairpin, over the tyres
+type = "fixed"
+eye_from = [-88.0, 87.2, 2.6]
+eye_to = [-88.33, 89.35, 2.6]   # stopped short: past here a post in AC came across the shot
+look_from = [-68.0, 88.0, 0.3]      # on the hairpin, not the kart: following it out past the camera, it swung round
+look_to = [-68.0, 90.0, 0.3]        # into the fence's posts behind
+fov = 38
+
+[camera.water_box]                  # low behind the water box's tyres on the north straight
+type = "fixed"
+eye_from = [39.0, 113.5, 1.1]
+eye_to = [39.6, 112.0, 1.1]
+fov = 40
+
+[camera.pack_orbit]                 # round kart 0 in the pack, its rivals beside it
+type = "orbit"
+around = "kart"
+from_deg = 140
+to_deg = 260
+radius = 5.0
+height = 1.6
+fov = 48
+
+[camera.finish_fly]                 # over the line under the start arm, the karts coming at the camera
+type = "flythrough"
+from_m = 20
+to_m = 5
+side = 3
+height = 2.0
+fov = 40
+
+[camera.kerb_low_night]             # turn 1's inside kerb, low, under the floodlights
+type = "fixed"
+eye_from = [-59.1, 30.6, 0.35]
+eye_to = [-59.3, 32.5, 0.35]
+fov = 44
+
+[camera.side_sweep_left]            # low beside the kart on its left (the outside of a right turn)
+type = "orbit"
+around = "kart"
+from_deg = -35
+to_deg = -145
+radius = 4.5
+height = 0.8
+fov = 40
+
+[camera.nose]
+type = "onboard"
+name = "Nose"
+
+[camera.track_orbit]                # the whole layout, high and far: the helicopter
+type = "orbit"
+around = "centre"
+from_deg = 200
+to_deg = 380
+radius = 150
+height = 75
+fov = 40
+
+# --- Scenes, in order -----------------------------------------------------------------------------------------------
+# seconds   how long it is in the video
+# at        where on the lap (above); the scene is centred on kart 0 passing it, unless "lead" moves it
+# lead      seconds before the kart reaches "at" the scene starts (default: half the scene)
+# time      "day", "night", or a sweep: ["12:00", "24:00"] runs the clock through the scene
+# camera    one of the cameras above
+# show      split (the two games side by side), slider (one over the other, the line between them sweeping across),
+#           ac or beamng (one game, full frame)
+# sound     the game heard ("ac" or "beamng"): never both; the sound icon shows which side it is
+# take      the recording it comes from: "race" (the race from the grid, both games)
+
+[[scene]]
+name = "Lights out"
+seconds = 6
+at = "start"
+lead = 3
+time = "day"
+camera = "grid_side"
+show = "split"
+sound = "ac"
+take = "race"
+
+[[scene]]
+name = "Turn 1 from the grandstand"
+seconds = 5
+at = "corner 1"
+time = "day"
+camera = "grandstand"
+show = "slider"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "Over the sponsors' paint"
+seconds = 4
+at = "179 m"
+time = "day"
+camera = "lubrax"
+show = "split"
+sound = "ac"
+take = "race"
+
+[[scene]]
+name = "On the kerb"
+seconds = 5
+at = "corner 2"
+time = "day"
+camera = "kerb_low"
+show = "slider"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "The far hairpin"
+seconds = 5
+at = "corner 5"
+time = "day"
+camera = "hairpin_tripod"
+show = "split"
+sound = "ac"
+take = "race"
+
+[[scene]]
+name = "The water box"
+seconds = 4
+at = "623 m"
+time = "day"
+camera = "water_box"
+show = "slider"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "In the pack"
+seconds = 5
+at = "corner 6"
+time = "day"
+camera = "pack_orbit"
+show = "split"
+sound = "ac"
+take = "race"
+
+[[scene]]
+name = "Under the start arm"
+seconds = 4
+at = "finish"
+lead = 2.5
+time = "day"
+camera = "finish_fly"
+show = "slider"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "Under the lights"
+seconds = 5
+at = "start"
+lead = 2.5
+time = "night"
+camera = "nose"
+show = "split"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "Night kerb"
+seconds = 4
+at = "corner 1"
+time = "night"
+camera = "kerb_low_night"
+show = "slider"
+sound = "ac"
+take = "race"
+
+[[scene]]
+name = "Night corner"
+seconds = 4
+at = "corner 2"
+time = "night"
+camera = "side_sweep_left"
+show = "split"
+sound = "beamng"
+take = "race"
+
+[[scene]]
+name = "Day into night"
+seconds = 16
+at = "centre"
+time = ["12:00", "24:00"]
+camera = "track_orbit"
+show = "slider"
+sound = "ac"
+take = "race"

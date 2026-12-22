@@ -12,11 +12,3 @@ is done.
 
 - The track tested in rFactor 2 again and back in the downloads (left out of the release build for now).
 - The track packed for rFactor 2's normal install (MAS files and an rFCMP package), not only Mod Mode.
-
-### Assetto Corsa EVO
-
-- The track for Assetto Corsa EVO.
-
-### Live for Speed
-
-- The track for Live for Speed, once LFS takes track mods: how a track mod is made and installed is not yet public.

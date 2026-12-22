@@ -35,6 +35,7 @@ kerbs.
 | `docs/` | The README's renders in `renders` (used on the overtake.gg page too), and the track and objects maps. |
 | `overtake/OVERTAKE.md` | The overtake.gg description, to paste into its page. |
 | `tools/` | The tools beside the editor: the maps, the far land and the README's renders. See [The tools](#the-tools). |
+| `video/` | The track's video: its storyboard (`taruma.toml`) and the camera players the recorder puts in each game (an Assetto Corsa app and a BeamNG.drive mod). See [The track's video](#the-tracks-video). |
 | `.github/workflows/` | The Release action: lints the tools, then builds Assetto Corsa and BeamNG.drive with a release of the editor. |
 | `pyproject.toml`, `.pre-commit-config.yaml` | The tools' lint, Ruff, and the hook that runs it before every commit. See [Linting and SonarQube](#linting-and-sonarqube). |
 | `docker-compose.yml`, `sonar-project.properties` | A SonarQube server on this machine, to scan the tools' code. |
@@ -81,6 +82,7 @@ py -3.13 -m venv .venv
 | `python tools/start_arm_signs.py` | Draws the old start light's two signs, Tarumã's and the drivers' school's, into `source/textures/models` (`StartArmSign.png`, `StartArmSign2.png`), over the editor's plain ones on its `start_arm`; lettered in Windows' Arial Bold Italic. |
 | `python tools/far_land.py heights\|google\|esri ...` | Fetches the far land's heights (Google Elevation) or a photo of it (Google's satellite, Esri World Imagery) over a square round the origin, as the editor's terrain reads them; Google's need a Google Maps API key in `GOOGLE_API_KEY`. Its docstring has the commands that fetched Tarumã's. |
 | `node tools/readme_renders/render.mjs` | Renders `docs/renders` again with the editor's own renderer, in its Electron, with the editor beside this repository (`../top-race-editor`, its packages installed). |
+| `python tools/video_storyboard.py taruma` | Checks the track's video's storyboard (`video/taruma.toml`) and lays it on the lap: see [The track's video](#the-tracks-video). |
 
 `tools/kn5io.py` reads the build's kn5 models for the maps. Those two Python tools are Techspeed
 Velopark's, made to fit Tarumã's names; `tools/far_land.py`, `tools/plant_woods.py` and `tools/ground_covers.py` are Tarumã's own.
@@ -97,6 +99,32 @@ place of an editor's model's own picture of the same name, in every game.
 The start light over the start line (`START_ARM_1`, the editor's `start_arm`) is the one Tarumã had until it was taken
 down, as an onboard of October 2018 shows it (see `tools/reference/video`): its arm from the north side of the straight,
 its lamps over the middle of the track. It is the layouts' start gantry, lit at the start in every game.
+
+## The track's video
+
+A video of about a minute for each release shows the track in Assetto Corsa and BeamNG.drive, the same moments side by
+side or under a slider: a grid of 10 rental karts racing from the start, seen from the track's own places (the
+race tower over the grid, turn 1's grandstand, low beside the kerbs, over the sponsors' paint, behind the water box,
+under the start arm), by day and by night, then an orbit round the track as the day turns to night. It is Techspeed
+Kart's comparison video, borrowed: its tools need the kart's repository beside this one (`../techspeed-kart`, or
+`KART_REPO`), built (its `tools/build_all.py`), and the karts installed in both games. Its four steps are the kart's,
+as its CONTRIBUTING tells them:
+
+- `video/taruma.toml`: the video's `title` (the track's version in it), the race (`karts`, kart 0's `grid` place,
+  `laps`), the scenes in order and the cameras. Besides the kart's (onboard, chase, orbits, flythroughs) a `fixed`
+  camera stands at track points (`[x, z, metres over the track]`, the editor's axes), easing from `eye_from` to
+  `eye_to`, and looks at a kart or at `look_from`; any camera can ride on or look at another kart (`kart = N`).
+  `python tools/video_storyboard.py taruma` checks it and draws `build/video/taruma/storyboard.png`.
+- `python tools/video_assets.py`: the games' logos and the sound icons laid over the footage.
+- `python tools/video_record.py taruma ac|beamng day|night`: one run in one game, recorded with OBS. AC races the
+  grid (kart 0 on Custom Shaders Patch's autopilot, the others AC's AI) and keeps every kart's path; BeamNG puts as
+  many karts on each one's place on the grid and each follows its own path of AC's race, so record AC's runs first.
+  In BeamNG the karts go through each other (they touched where AC's hadn't, and knocked one another off their paths)
+  and only kart 0 drives on AC's pedals (on them the others spun); with more than 10 karts it ran under 40 fps.
+  AC's run stops if AC loads another track than the video's (OneDrive's sync once swapped race.ini under it).
+- `python tools/video_compose.py taruma`: the video from the four takes, `build/video/taruma/<title>.mp4`.
+
+The packages they need are in `tools/requirements.txt` (OBS's remote control, OpenCV, ffmpeg).
 
 ## Linting and SonarQube
 

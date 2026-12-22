@@ -18,6 +18,9 @@
 - The car circuit beside the track, the streets round it, and the woods in their real greens, with an open view to the west.
 - At night, the pit boxes' lamps under their roof.
 - Assetto Corsa with Custom Shaders Patch: shorter grass, like the mown lawn there.
+- The pit boxes and the rental pit lane where they are today, the same pit lane on every layout.
+- Assetto Corsa: the AI karts keep to the track, off the grass and clear of the tyres closing the side roads.
+- The grandstand's steps and the pit wall's top no longer flicker in the shade.
 
 ## 0.3.0
 
