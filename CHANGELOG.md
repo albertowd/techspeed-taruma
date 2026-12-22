@@ -1,9 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
-- The old start light over the start line, on its white arm, its lamps counting down the start in both games.
-- Every layout's lap split into three sectors of the same length.
+- The old start light on its white arm over the start line, counting down the start in both games; every lap in three equal sectors.
+- The track's heights as at the real track: the middle a little higher, a climb of about 2 m to the far hairpin, an even start straight.
+- Grass right up to the kerbs and level with their back, sloping gently away, with no step to drop off; concrete paths level with them too.
+- The painted lines rough and very worn like the asphalt, chipped in small flakes, with rubber over them, as in the photos.
+- The sponsors' paint on the track: LUBRAX's white letters and two BR logos, worn like the lines.
+- The start grid in the middle of the track: yellow numbers on white plates and two yellow lines across it.
+- The kerbs faded red and worn white on old concrete; the asphalt lighter and browner, with a mended patch on the north straight.
+- The pits as the real ones: open bays and eight boxes with doors, the pit wall with its round top, grey concrete floors with drains.
+- The bar and lounge as the real ones: its fence, terrace, west end and paved yard by the podium, its way in from the west.
+- The race tower with its steel stair, the yard and stores past the pits, the six-sided brick booth and the yellow shelter on the lawn.
+- The dirt road level and gravelled, its gate in line with the fences, the fence up on the bank above it.
+- Fences, utility poles and power lines, street lamps, light poles and grandstands where they stand, at their real heights.
+- Buildings and fences in the colours they have today, and Techspeed Tarumã's real banners on the pit wall.
+- The car circuit beside the track, the streets round it, and the woods in their real greens, with an open view to the west.
+- At night, the pit boxes' lamps under their roof.
+- Assetto Corsa with Custom Shaders Patch: shorter grass, like the mown lawn there.
 
 ## 0.3.0
 

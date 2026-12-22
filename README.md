@@ -103,7 +103,8 @@ trees' leaves and bark: scans from [ambientCG](https://ambientcg.com) and [Poly 
 
 Ground heights: Google's Elevation API. The editor's map in this repository (`source/textures/satellite.jpg`): Google's
 satellite imagery, (c) Google and its providers. The land round the track is painted from Google's satellite imagery
-and Esri World Imagery (Esri, Maxar, Earthstar Geographics), none of their pixels in the track.
+and Esri World Imagery (Esri, Maxar, Earthstar Geographics), none of their pixels in the track. The streets and the car
+circuit: traced with [OpenStreetMap](https://www.openstreetmap.org/copyright)'s, (c) OpenStreetMap contributors.
 
 ## Contributing
 

@@ -215,6 +215,113 @@
    "roughness": "scan_tarmac_light_rough.png",
    "covers_grass": true
   },
+  "Tarmac Wide": {
+   "colour": "asphalt_wide.png",
+   "normal": "asphalt_wide_nm.png",
+   "alpha": "opaque",
+   "targets": {
+    "ac": {
+     "shader": "ksPerPixelMultiMap",
+     "blend": 0,
+     "alpha_tested": 0,
+     "depth_mode": 0,
+     "props": [
+      [
+       "ksAmbient",
+       0.20000000298023224
+      ],
+      [
+       "ksDiffuse",
+       0.20000000298023224
+      ],
+      [
+       "ksSpecular",
+       0.4
+      ],
+      [
+       "ksSpecularEXP",
+       25.0
+      ],
+      [
+       "ksEmissive",
+       0.0
+      ],
+      [
+       "ksAlphaRef",
+       1.0
+      ],
+      [
+       "fresnelC",
+       0.0
+      ],
+      [
+       "fresnelEXP",
+       5.0
+      ],
+      [
+       "fresnelMaxLevel",
+       0.08
+      ],
+      [
+       "nmObjectSpace",
+       0.0
+      ],
+      [
+       "isAdditive",
+       0.0
+      ],
+      [
+       "useDetail",
+       0.0
+      ],
+      [
+       "detailUVMultiplier",
+       1.0
+      ],
+      [
+       "shadowBiasMult",
+       0.0
+      ]
+     ],
+     "textures": [
+      [
+       "txDiffuse",
+       0,
+       "asphalt_wide.dds"
+      ],
+      [
+       "txNormal",
+       1,
+       "asphalt_wide_nm.dds"
+      ],
+      [
+       "txMaps",
+       2,
+       "asphalt_wide_maps.dds"
+      ],
+      [
+       "txDetail",
+       3,
+       "asphalt_wide.dds"
+      ]
+     ],
+     "night": {
+      "ksDiffuse": [
+       0.3,
+       0.2
+      ],
+      "ksAmbient": [
+       0.22,
+       0.2
+      ]
+     }
+    }
+   },
+   "metres": 20,
+   "surface": "asphalt",
+   "roughness": "asphalt_wide_rough.png",
+   "covers_grass": true
+  },
   "Pavers": {
    "colour": "scan_pavers.png",
    "normal": "scan_pavers_nm.png",
@@ -1331,6 +1438,22 @@
    "normal": false
   },
   "KerbGrain.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "asphalt_wide.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "asphalt_wide_maps.png": {
+   "ac": "DXT1",
+   "normal": false
+  },
+  "asphalt_wide_nm.png": {
+   "ac": "DXT5",
+   "normal": true
+  },
+  "asphalt_wide_rough.png": {
    "ac": "DXT1",
    "normal": false
   }

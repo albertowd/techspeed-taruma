@@ -10,6 +10,9 @@ track/models/
 tools/reference/video/*
 !tools/reference/video/README.md
 
+# the photos of a walk round the track: too big for Git, and with people and number plates in them; kept locally for reference only
+tools/reference/photos/
+
 # Python: the tools' packages (tools/requirements.txt) in a local .venv
 __pycache__/
 *.pyc

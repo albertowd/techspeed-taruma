@@ -71,13 +71,14 @@ def main(out):
     track = json.load(open(TRACK_JSON, encoding='utf-8'))
     objects = track['objects']['objects']
     ground = load('track.kn5')
-    floors = []
+    floors, around = [], []      # (around: the car circuit's and the streets' plain asphalt, drawn as far as the picture goes)
     for m in ground.meshes:
         n, mat = m['name'], ground.material_name(m)
         if m['visible'] and n.startswith(('1ROAD', '1KERB')) and not n.startswith('1ROAD_KERB'):
             t = flat_triangles(m)
             if len(t):
-                floors.append(('paving' if 'concrete' in mat.lower() or 'light' in mat.lower() else 'road', t))
+                kind = 'paving' if 'concrete' in mat.lower() or 'light' in mat.lower() else 'road'
+                (around if mat == 'Tarmac Wide' else floors).append((kind, t))
 
     # the picture spans the roads and the objects, with a margin
     every = np.concatenate([t.reshape(-1, 2) for _, t in floors] + [curve_points(o) for o in objects if o.get('curve')])
@@ -107,7 +108,7 @@ def main(out):
                       * t.get('scale', 1.) + (t['x'], t['z'])) for t in track.get('trees', [])]
     fill(unary_union(crowns), COLOURS['trees'])
     # the roads and paving
-    for kind, t in floors:
+    for kind, t in around + floors:
         fill(unary_union([Polygon(x) for x in t]).buffer(.05), COLOURS[kind], holes=kind == 'road')
 
     # what stands: by its meshes' names (the editor's object's name, then its parts')

@@ -80,7 +80,8 @@ def main(out):
                 t = triangles(m)
                 if len(t):
                     kerb_shapes.append((kerb_label(n), kind or 'Rumble', t))
-            elif n.startswith('1ROAD'):
+            # (the car circuit's and the streets' plain asphalt, Tarmac Wide, is left out)
+            elif n.startswith('1ROAD') and mat != 'Tarmac Wide':
                 t = triangles(m)
                 if len(t):
                     (concrete if 'concrete' in mat.lower() or n.startswith('1ROAD_PAVE') else roads).append((n, t))

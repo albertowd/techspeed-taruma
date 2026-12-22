@@ -43,15 +43,20 @@ async function main() {
 		return [(b[0] - a[0]) / d, 0, (b[2] - a[2]) / d];
 	};
 	const look = (eye: V3, target: V3, fov: number): View => ({ ...light, eye, target, fov });
-	// (or the views of a file instead, TRACK_VIEWS: {"out": folder, "layout": "rental", "views": [{"name", "eye": [x, y, z], "target", "fov"}]}, in the
-	// track's metres: to check a part of the track by eye against a photo)
+	// (or the views of a file instead, TRACK_VIEWS: {"out": folder, "layout": "rental", "size": [w, h], "views": [{"name", "eye": [x, y, z], "target", "fov"}]},
+	// in the track's metres, fov up and down in degrees, size in pixels (1920 by 1080 if not given): to check a part of the track by eye against a photo)
 	const asked = process.env.TRACK_VIEWS;
 	if (asked) {
-		const job = JSON.parse(readFileSync(asked, "utf8")) as { out: string; layout?: string; views: { name: string; eye: V3; target: V3; fov: number }[] };
+		const job = JSON.parse(readFileSync(asked, "utf8")) as {
+			out: string;
+			layout?: string;
+			size?: [number, number];
+			views: { name: string; eye: V3; target: V3; fov: number }[];
+		};
 		const models = drawn[job.layout ?? "rental"] as string[];
 		const made = await render(
 			scene,
-			job.views.map((v): Shot => ({ ...look(v.eye, v.target, v.fov), models, size: SIZE, format: "jpeg" })),
+			job.views.map((v): Shot => ({ ...look(v.eye, v.target, v.fov), models, size: job.size ?? SIZE, format: "jpeg" })),
 		);
 		made.forEach((b, i) => writeFileSync(`${job.out}/${job.views[i]?.name}.jpg`, b));
 		console.log(`rendered ${made.length}`);

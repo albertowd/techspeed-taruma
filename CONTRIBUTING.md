@@ -24,11 +24,13 @@ kerbs.
 | `tools/reference/elevation/location.json` | Where the track is: its origin at 30°03'02.5"S 51°01'13.8"W (-30.050694, -51.0205), x west, z north. |
 | `tools/reference/elevation/heights_google-elevation_*.json` | Google Elevation's heights, 10 m apart over 2.2 km square round the origin; for the far land round it, 30 m apart out to 4 km and 100 m apart out to 16.5 km (`_30m`, `_100m`). |
 | `tools/reference/surroundings/picture.jpg` | Google's satellite picture (zoom 20), 2 km square at 0.25 m a pixel, north up. |
-| `tools/reference/surroundings/osm_*.json` | OpenStreetMap's buildings over the same area. |
-| `tools/reference/surroundings/far_*.jpg` | The far land's photos, north up: Google's (zoom 17) 4 km square at 1 m a pixel (`far_middle`), Esri World Imagery's (zoom 14) 32.8 km square at 8 m (`far_outer`). The build paints the far ground's pictures from them (`source/textures/FarGround*.jpg`); the photos themselves are not shipped. |
+| `tools/reference/surroundings/osm_*.json` | OpenStreetMap's buildings over the same area, and its streets (`streets_2026-12-17.json`). The paved areas `AUTODROME_*` (the car circuit) and `STREET_*` in `track.json` were traced from them on the satellite picture, as plain asphalt. |
+| `tools/reference/surroundings/far_*.jpg` | The far land's photos, north up: Google's (zoom 17) 4 km square at 1 m a pixel (`far_middle`), Esri World Imagery's (zoom 14) 32.8 km square at 8 m (`far_outer`). The build paints the far ground's pictures from their `far_*_covers.jpg`, the same with the woods' and fields' greens as the near ground's (`tools/ground_covers.py`), into `source/textures/FarGround*.jpg`; the photos themselves are not shipped. |
 | `tools/reference/terrain/` | The terrain made from them: the heights filtered of trees and roofs, and its layers. The land round it, out to 16 km, is the terrain's `far` in `track.json`: the far ground past the editor's map, its hills on the skyline. |
 | `tools/reference/video/` | Onboard laps for reference, kept locally only (see its README). |
+| `tools/reference/photos/` | Photos of a walk round the track, 20 December 2026, taken 1.5 to 1.75 m over the ground: the buildings' colours, the heights of turn 1's grandstand and lawn and of the light poles, the pit's yellow lines, the tyre piles, the kerbs' paint, the yard's fence and the dirt road's gate are from them. Kept locally only (see `.gitignore`). Each has its GPS position, good to some 10 m, and no heading. |
 | `source/textures/satellite.jpg` | The editor's map: the middle 1 km of the picture. |
+| `source/textures/ground_covers.png` | Where the build reads what is grass and what is earth (the track file's `ground.covers`), made by `tools/ground_covers.py`. The games' ground is painted from it; the editor shows the map. |
 | `source/track/` | The rest of the track as it ships in Assetto Corsa: layouts, ui, the Custom Shaders Patch's own settings and README. The build copies it into the track. |
 | `docs/` | The README's renders in `renders` (used on the overtake.gg page too), and the track and objects maps. |
 | `overtake/OVERTAKE.md` | The overtake.gg description, to paste into its page. |
@@ -74,18 +76,21 @@ py -3.13 -m venv .venv
 | `python tools/track_map.py` | Draws `docs/track_map.png`: every road and kerb by name, to point at one when talking about a change. Roads are the `1ROAD_` meshes of `track.kn5` (`MAIN 2` is `1ROAD_MAIN_2`); kerbs the `1KERB_KERB_` meshes of `track_kerbs.kn5`, by their road and number (`MAIN_2.3` is `1KERB_KERB_E_MAIN_2_3`). |
 | `python tools/objects_map.py` | Draws `docs/objects_map.png`: what stands round the track, each object by its name in the editor (`RACE_TOWER_1`, `TYRES_3`, `POLE_2`); trees and grass as background colours. Both are drawn north up, as the track lies on the ground (`tools/compass.py`, which every picture of the track from above shares). |
 | `python tools/plant_woods.py [--dry] [--picture out.jpg]` | Plants the woods round the track where the satellite picture has them, into `track.json`'s `trees`: where the picture is dark and rough (a crown) at 0.5 m a pixel, off the roads, paving, objects and OpenStreetMap's buildings, out to 350 m from the roads. Near the roads the broad leaf trees, big ones and young eucalyptus; farther out the far wood's, their crowns larger with the distance; in the plantation west of the hairpin, tall eucalyptus. The trees already there stay, the new ones fill the gaps round them, so running it again plants only where there is room. `--dry` counts them and `--picture` draws them over the satellite picture; then build and run `build_cameras.py` again. |
+| `python tools/ground_covers.py` | Makes `source/textures/ground_covers.png` and the far photos' `far_*_covers.jpg`: the satellite picture with the kart track's grass (its `LAWN`) and red earth (`EARTH`) as the onboard videos show them, the yard's grass (`YARD`) as the photos do, the ground beside under what is paved, and the greens evened. Run it again when one of those or a paved area changes, then build. |
+| `python tools/site_pictures.py ../top-race-editor/models` | Makes the buildings', roofs', fences' and grandstand's pictures in `source/textures/models`: the real surfaces, cut from the photos of 20 December 2026 (its `SURFACES`), or the editor's own pictures weathered by them, all brought to the photos' colours (its `COLOURS`), the ramp kerb's stripes (its `STRIPES`), the asphalt's and concrete's tones (its `ASPHALT`), and the pit wall's banner (`SiteBanner.png`), drawn after the real one. It needs the photos in `tools/reference/photos`; without them it only sets the colours again. It also brings the asphalt (`scan_tarmac_dark.png`) and the kerbs' red in `source/textures` to theirs. Run it again when one of those colours changes, then build. |
 | `python tools/start_arm_signs.py` | Draws the old start light's two signs, Tarumã's and the drivers' school's, into `source/textures/models` (`StartArmSign.png`, `StartArmSign2.png`), over the editor's plain ones on its `start_arm`; lettered in Windows' Arial Bold Italic. |
 | `python tools/far_land.py heights\|google\|esri ...` | Fetches the far land's heights (Google Elevation) or a photo of it (Google's satellite, Esri World Imagery) over a square round the origin, as the editor's terrain reads them; Google's need a Google Maps API key in `GOOGLE_API_KEY`. Its docstring has the commands that fetched Tarumã's. |
 | `node tools/readme_renders/render.mjs` | Renders `docs/renders` again with the editor's own renderer, in its Electron, with the editor beside this repository (`../top-race-editor`, its packages installed). |
 
 `tools/kn5io.py` reads the build's kn5 models for the maps. Those two Python tools are Techspeed
-Velopark's, made to fit Tarumã's names; `tools/far_land.py` and `tools/plant_woods.py` are Tarumã's own.
+Velopark's, made to fit Tarumã's names; `tools/far_land.py`, `tools/plant_woods.py` and `tools/ground_covers.py` are Tarumã's own.
 
 The trees (eucalyptus and broad leaf), the pines and the buildings are the editor's (its `npm run model:trees` and
 `npm run model:scenery`), their materials, pictures and light series in the editor's library (`models/library`), which
 lies under this track's `source/materials.json`, `source/textures` and `source/lights.json`: what the track has of its
 own wins. Its Techspeed banner and backdrop are its own pictures of the editor's plain ones, in `source/textures/models`
-(`SiteBanner.png`, `SiteBackdrop.png`, the latter drawn by `tools/podium_art.py`), and so are the signs on the old start
+(`SiteBanner.png`, drawn by `tools/site_pictures.py` with the buildings' colours, and `SiteBackdrop.png`, drawn by
+`tools/podium_art.py`), and so are the signs on the old start
 light's arm (`StartArmSign.png`, `StartArmSign2.png`, drawn by `tools/start_arm_signs.py`): a picture there takes the
 place of an editor's model's own picture of the same name, in every game.
 
