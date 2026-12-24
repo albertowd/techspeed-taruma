@@ -23,6 +23,17 @@ The track as the Top Race Editor renders it from the Assetto Corsa build, the sa
 | [![The grid from behind](docs/renders/2-grid.jpg)](docs/renders/2-grid.jpg) | [![The start and the paddock from turn 1](docs/renders/3-paddock.jpg)](docs/renders/3-paddock.jpg) |
 | The grid, its 34 numbered slots | The start and the paddock from turn 1 |
 
+### Screenshots
+
+In the games, from 0.4.0, with Techspeed's rental karts:
+
+| Assetto Corsa | BeamNG.drive |
+|---|---|
+| ![The start in Assetto Corsa](docs/screens/ac/1-start.jpg) | ![The start in BeamNG.drive](docs/screens/beamng/1-start.jpg) |
+| ![The track from above in Assetto Corsa](docs/screens/ac/2-overview.jpg) | ![The track from above in BeamNG.drive](docs/screens/beamng/2-overview.jpg) |
+| ![A kart round a corner in Assetto Corsa](docs/screens/ac/3-corner.jpg) | ![A kart round a corner in BeamNG.drive](docs/screens/beamng/3-corner.jpg) |
+| ![The track at night in Assetto Corsa](docs/screens/ac/4-night.jpg) | ![The track at night in BeamNG.drive](docs/screens/beamng/4-night.jpg) |
+
 ## Layouts
 
 | Layout | Length | Direction | Max karts |

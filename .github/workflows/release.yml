@@ -23,7 +23,7 @@ permissions:
 
 env:
   # the editor that builds the track: a release of albertowd/top-race-editor
-  EDITOR_VERSION: v0.3.1
+  EDITOR_VERSION: v0.4.0
 
 jobs:
   # whether the tag's commit is on main: a release is built from main only

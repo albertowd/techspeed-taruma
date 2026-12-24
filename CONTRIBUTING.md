@@ -32,7 +32,7 @@ kerbs.
 | `source/textures/satellite.jpg` | The editor's map: the middle 1 km of the picture. |
 | `source/textures/ground_covers.png` | Where the build reads what is grass and what is earth (the track file's `ground.covers`), made by `tools/ground_covers.py`. The games' ground is painted from it; the editor shows the map. |
 | `source/track/` | The rest of the track as it ships in Assetto Corsa: layouts, ui, the Custom Shaders Patch's own settings and README. The build copies it into the track. |
-| `docs/` | The README's renders in `renders` (used on the overtake.gg page too), and the track and objects maps. |
+| `docs/` | The README's renders in `renders` and its screenshots from the games in `screens` (used on the overtake.gg page too), the track and objects maps, and the repository's picture on GitHub, `social_preview.jpg`. |
 | `overtake/OVERTAKE.md` | The overtake.gg description, to paste into its page. |
 | `tools/` | The tools beside the editor: the maps, the far land and the README's renders. See [The tools](#the-tools). |
 | `video/` | The track's video: its storyboard (`taruma.toml`) and the camera players the recorder puts in each game (an Assetto Corsa app and a BeamNG.drive mod). See [The track's video](#the-tracks-video). |
@@ -82,6 +82,7 @@ py -3.13 -m venv .venv
 | `python tools/start_arm_signs.py` | Draws the old start light's two signs, Tarumã's and the drivers' school's, into `source/textures/models` (`StartArmSign.png`, `StartArmSign2.png`), over the editor's plain ones on its `start_arm`; lettered in Windows' Arial Bold Italic. |
 | `python tools/far_land.py heights\|google\|esri ...` | Fetches the far land's heights (Google Elevation) or a photo of it (Google's satellite, Esri World Imagery) over a square round the origin, as the editor's terrain reads them; Google's need a Google Maps API key in `GOOGLE_API_KEY`. Its docstring has the commands that fetched Tarumã's. |
 | `node tools/readme_renders/render.mjs` | Renders `docs/renders` again with the editor's own renderer, in its Electron, with the editor beside this repository (`../top-race-editor`, its packages installed). |
+| `python tools/social_preview.py <picture> [--x 0.5]` | Makes `docs/social_preview.jpg`, the repository's picture on GitHub (1280 by 640), from a render or a screenshot of the track (`docs/renders/1-overview.jpg`). |
 | `python tools/video_storyboard.py taruma` | Checks the track's video's storyboard (`video/taruma.toml`) and lays it on the lap: see [The track's video](#the-tracks-video). |
 
 `tools/kn5io.py` reads the build's kn5 models for the maps. Those two Python tools are Techspeed
@@ -183,8 +184,10 @@ Every release follows the rules in steps 1, 3 and 4; don't tag until they all ho
    `node tools/readme_renders/render.mjs` renders `docs/renders`, `python tools/track_map.py` and
    `python tools/objects_map.py` draw the maps, and `python tools/techspeed_brand.py` writes the logos in
    `source/track/ui`; the layouts' previews and outlines come from the editor's build. `docs/social_preview.jpg` (the
-   repository's picture on GitHub) is made by hand: make it again if the track in it changed. Upload the new social
-   preview to GitHub (Settings, Social preview) and the new renders to overtake.gg.
+   repository's picture on GitHub) comes from the overview render: `python tools/social_preview.py
+   docs/renders/1-overview.jpg` makes it again. The screenshots in `docs/screens` are taken in the games with the new
+   version installed, the same views in both, with HDR off (a screenshot of an HDR picture comes out burnt or pale).
+   Upload the new social preview to GitHub (Settings, Social preview) and the new renders and screens to overtake.gg.
 4. **Revise every document.** Read `README.md`, `CONTRIBUTING.md`, `TODO.md`, the track's own
    `source/track/README.md` and `overtake/OVERTAKE.md` (its `Version:` line too) through against the release and fix
    what is stale: layouts, features, figures, file names, install steps, known issues. A finished `TODO.md` item goes

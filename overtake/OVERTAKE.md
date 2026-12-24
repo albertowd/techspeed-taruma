@@ -53,6 +53,10 @@ The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, bu
 
 [SCREENSHOT: ../docs/renders/3-paddock.jpg]
 
+[SCREENSHOT: ../docs/screens/ac/1-start.jpg]
+
+[SCREENSHOT: ../docs/screens/ac/4-night.jpg]
+
 [HEADING=2]Requirements[/HEADING]
 
 Custom Shaders Patch is recommended. It adds the grass, rain effects and night lights. The track still loads without it, but those features are missing.

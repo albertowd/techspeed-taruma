@@ -6,7 +6,6 @@ is done.
 ### All games
 
 - AI lines recorded from a driven lap, not generated from the track's shape.
-- Screenshots of each game for the README and the overtake.gg page (`docs/screens`).
 
 ### rFactor 2
 
