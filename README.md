@@ -8,9 +8,9 @@ and the grandstand at turn 1 where they are. Download it from [GitHub's releases
 
 ## Video
 
-[![Techspeed Kart 0.3.0 at Tarumã 0.3.0, in Assetto Corsa and BeamNG.drive](https://img.youtube.com/vi/BKfkWW4a5so/hqdefault.jpg)](https://youtu.be/BKfkWW4a5so)
+[![Techspeed Tarumã 0.4.1, a Christmas race in Assetto Corsa](https://img.youtube.com/vi/15kQuAHPEFY/hqdefault.jpg)](https://youtu.be/15kQuAHPEFY)
 
-The Techspeed Kart 0.3.0 at Techspeed Tarumã 0.3.0, in Assetto Corsa and BeamNG.drive, [on YouTube](https://youtu.be/BKfkWW4a5so).
+A Christmas race of 10 karts at Techspeed Tarumã 0.4.1, from the afternoon into the night, in Assetto Corsa, [on YouTube](https://youtu.be/15kQuAHPEFY).
 
 ## Renders
 

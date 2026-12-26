@@ -10,7 +10,7 @@ The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, bu
 
 [SCREENSHOT: ../docs/renders/1-overview.jpg]
 
-[MEDIA=youtube]BKfkWW4a5so[/MEDIA]
+[MEDIA=youtube]15kQuAHPEFY[/MEDIA]
 
 [HEADING=2]Layouts[/HEADING]
 
