@@ -3,7 +3,7 @@ numpy
 pillow
 scipy
 shapely
-# the track's video (tools/video_*.py): OBS's remote control, the cuts found in the takes, and ffmpeg
+# the track's videos (tools/video_*.py, tools/race_video.py): OBS's remote control, the cuts found in the takes, and ffmpeg
 obsws-python==1.8.1
 opencv-python==5.1.0.95
 imageio-ffmpeg==0.8.2

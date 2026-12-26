@@ -1,0 +1,59 @@
+# The track's race video, filmed in Assetto Corsa: python tools/race_video.py (see CONTRIBUTING.md, The race video).
+# Change the kart and the words here for another one.
+
+[film]                                  # {title}, {version} (the changelog's newest) and {karts} are filled in
+title = "Techspeed Tarumã"
+file = "{title} {version} - Christmas race"
+opening = ["{title}", "Christmas race, {karts} karts"]
+closing = ["Merry Christmas!", "{title} {version}", "Techspeed Rental v2 13hp Christmas", "for Assetto Corsa"]
+
+[race]
+track = "techspeed_taruma"
+layout = "rental_2s"
+kart = "techspeed_rental_13hp_christmas"
+skin = "25_techspeed"
+karts = 10                              # more fill the graphics card (over 30 at 4K: dropped frames with a low sun)
+level = 97                              # the AI's strength
+weather = "sol_02_few_clouds"
+utc_offset = -3
+
+[times]                                 # hours, the track's own time
+day = 16.5
+late = 18.0
+dusk = [18.5, 19.5]                     # the wide shot as the floodlights come on
+night = 19.4
+
+# Where the cameras stand along the lap, in metres from the start line: build/video/race/plan.png shows them. A number is
+# a corner, seen from inside it. { at, side, look }: a camera beside the road, side metres left of its middle (negative:
+# right), looking at the road at look.
+[places]
+first = 88
+hairpin = 300
+straight = { at = 211, side = 5.0, look = 165 }
+late = 512
+last = 868                              # (may be left out)
+night = 765
+sweep = 170                             # the wide shot's bearing from the track's middle (degrees from north, clockwise)
+
+[game]                                  # Custom Shaders Patch's settings for the recording only: "file:SECTION/KEY=value"
+csp = [
+    "gui:TWEAKS/ASSISTS_IN_MAIN_MENU=0",
+    # every kart drawn whole, near or far, in the picture and in the shadows: as it is, only the nearest few are, and small
+    # parts and shadows come and go as the camera moves (the shadows a little simpler, the same for all: whole ones, "40,
+    # 40, 40", fill the graphics card)
+    "graphics_adjustments:LODS/LIMIT_VISIBLE_CARS=0",
+    "graphics_adjustments:LODS/HIDE_DISTANT_DRIVERS=0",
+    "graphics_adjustments:LODS/CARS_DISTANCE_MULT=3.2",
+    "graphics_adjustments:VISIBLE_CARS/SPECTATING_MAIN=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/SPECTATING_GBUFFER=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/SPECTATING_SHADOWS=0, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/OUTSIDE_MAIN=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/OUTSIDE_GBUFFER=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/OUTSIDE_SHADOWS=0, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/MAIN=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/GBUFFER=40, 40, 40, 200",
+    "graphics_adjustments:VISIBLE_CARS/SHADOWS=0, 40, 40, 200",
+    # DLSS a step under its best (1, DLAA), which leaves an RTX 4080 nothing to spare with a low sun; lower for a slower
+    # card (0.6667: Quality, 0.5: Performance)
+    "graphics_adjustments:FSR/QUALITY_DLSS=0.77",
+]
