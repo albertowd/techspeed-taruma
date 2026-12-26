@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Assetto Corsa: the floodlights at night no longer burn the track white, with or without HDR.
+
 ## 0.4.0
 
 - The old start light on its white arm over the start line, counting down the start in both games; every lap in three equal sectors.

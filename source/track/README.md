@@ -1,6 +1,6 @@
 # Techspeed Tarumã
 
-Version 0.4.0, by Alberto Wollmann Dietrich.
+Version 0.4.1, by Alberto Wollmann Dietrich.
 
 The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, for Assetto Corsa and BeamNG.drive.
 

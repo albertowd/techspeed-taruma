@@ -25,7 +25,7 @@ The track as the Top Race Editor renders it from the Assetto Corsa build, the sa
 
 ### Screenshots
 
-In the games, from 0.4.0, with Techspeed's rental karts:
+In the games, from 0.4.1, with Techspeed's rental karts:
 
 | Assetto Corsa | BeamNG.drive |
 |---|---|

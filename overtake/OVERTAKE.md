@@ -1,5 +1,5 @@
 Title: Techspeed Tarumã
-Version: 0.4.0
+Version: 0.4.1
 Tag line: The kart track at the Autódromo Internacional de Tarumã in Viamão, Brazil, with six layouts and a 34-kart grid.
 
 ----- paste everything below into the description -----
